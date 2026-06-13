@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium CBT - Audit Officers Mock Examinations</title>
+  <style>
+:root{
+  --bg:#08150f;
+  --bg-2:#0d2018;
+  --panel:rgba(255,255,255,.08);
+  --panel-2:rgba(255,255,255,.12);
+  --line:rgba(255,255,255,.12);
+  --text:#ecfff6;
+  --muted:#b6d8c5;
+  --green:#16a34a;
+  --green-2:#22c55e;
+  --emerald:#10b981;
+  --yellow:#fbbf24;
+  --blue:#3b82f6;
+  --danger:#ef4444;
+  --grey:#6b7280;
+  --shadow:0 20px 50px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#06100b 30%,#08150f 100%);color:var(--text)}
+body{min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer;border:none}
+.hidden{display:none !important}
+.shell{max-width:1320px;margin:0 auto;padding:20px}
+.hero{
+  background:linear-gradient(135deg,rgba(16,185,129,.28),rgba(34,197,94,.12),rgba(59,130,246,.14));
+  border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:var(--shadow);backdrop-filter:blur(18px)
+}
+.hero h1{margin:0;font-size:clamp(1.6rem,3vw,2.5rem)}
+.hero p{margin:8px 0 0;color:var(--muted)}
+.credit{margin-top:12px;font-size:.95rem;color:#d8fff0}
+.grid{display:grid;gap:20px}
+.layout{grid-template-columns:minmax(0,1fr) 320px;align-items:start}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:20px;
+  box-shadow:var(--shadow);backdrop-filter:blur(16px)
+}
+.dashboard{
+  position:sticky;top:12px;z-index:20;display:grid;gap:12px;
+  grid-template-columns:repeat(4,minmax(0,1fr)) auto;
+  align-items:center;margin:16px 0
+}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;min-height:82px}
+.metric .label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:8px}
+.metric .value{font-weight:700;font-size:1.05rem;line-height:1.25}
+.timerBox{background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.25)}
+.finishBtn{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;border-radius:18px;padding:16px 18px;font-weight:800;min-height:82px;box-shadow:var(--shadow)}
+.finishBtn:disabled{opacity:.5;cursor:not-allowed}
+.questionCard{min-height:400px}
+.questionPrompt{font-size:1.15rem;line-height:1.7;margin:0 0 18px}
+.optionList{display:grid;gap:12px}
+.option{
+  display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:18px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);transition:.2s ease
+}
+.option:hover{transform:translateY(-1px);background:rgba(255,255,255,.07)}
+.option input{margin-top:4px;accent-color:var(--emerald)}
+.option.selected{border-color:rgba(34,197,94,.55);background:rgba(16,185,129,.12)}
+.navRow{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+.navBtn,.ghostBtn,.primaryBtn,.dangerBtn{
+  border-radius:16px;padding:13px 18px;font-weight:700
+}
+.navBtn,.ghostBtn{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--line)}
+.primaryBtn{background:linear-gradient(135deg,var(--emerald),var(--green));color:#fff}
+.dangerBtn{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff}
+.palette{position:sticky;top:116px}
+.paletteGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pill{
+  width:100%;aspect-ratio:1;border-radius:14px;font-weight:800;color:#fff;border:1px solid transparent;background:var(--grey)
+}
+.pill.current{background:var(--blue)}
+.pill.answered{background:var(--green)}
+.pill.visited{background:var(--yellow);color:#1f2937}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;font-size:.88rem;color:var(--muted)}
+.legendItem{display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:999px;background:var(--grey)}
+.dot.visited{background:var(--yellow)}
+.dot.answered{background:var(--green)}
+.dot.current{background:var(--blue)}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--muted);font-size:.88rem}
+.authGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:grid;gap:8px}
+.field label{font-size:.92rem;color:var(--muted)}
+.field input,.field select{
+  width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);color:var(--text)
+}
+.notice{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted)}
+.notice strong{color:var(--text)}
+.statusRow{display:flex;flex-wrap:wrap;gap:10px}
+.resultGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.resultMetric{padding:16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.resultMetric h3{margin:0;color:var(--muted);font-size:.86rem}
+.resultMetric p{margin:10px 0 0;font-size:1.35rem;font-weight:800}
+.reviewItem{padding:18px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-top:14px}
+.reviewItem h4{margin:0 0 12px;font-size:1rem}
+.choiceTag{display:inline-block;padding:6px 10px;border-radius:999px;font-size:.82rem;margin:4px 8px 0 0;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.choiceTag.correct{background:rgba(34,197,94,.16);border-color:rgba(34,197,94,.4)}
+.choiceTag.wrong{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.4)}
+.choiceTag.missed{background:rgba(251,191,36,.16);border-color:rgba(251,191,36,.4);color:#fde68a}
+.banner{
+  margin-top:16px;padding:18px 20px;border-radius:18px;border:1px solid rgba(239,68,68,.3);
+  background:rgba(239,68,68,.12);font-weight:700
+}
+.modalBackdrop{
+  position:fixed;inset:0;background:rgba(3,7,5,.7);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100
+}
+.modal{
+  width:min(560px,100%);background:#0c1d16;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)
+}
+.modal h3{margin-top:0}
+.modalActions{display:flex;justify-content:flex-end;gap:12px;margin-top:18px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.small{font-size:.88rem;color:var(--muted)}
+.footerNote{padding:16px 0 40px;color:var(--muted);text-align:center}
+.lockView{text-align:center;padding:40px 20px}
+.lockView h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:8px}
+@media (max-width: 1024px){
+  .layout{grid-template-columns:1fr}
+  .palette{position:static}
+}
+@media (max-width: 820px){
+  .dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .finishBtn{grid-column:1/-1}
+  .authGrid,.resultGrid{grid-template-columns:1fr}
+}
+
+/* Mobile-safe patch */
+@media (max-width: 820px){
+  html,body{overflow-x:hidden !important}
+  body{padding-bottom:max(16px, env(safe-area-inset-bottom)) !important}
+  .shell,.container{padding:12px !important;padding-bottom:24px !important}
+  .hero,.card{padding:16px !important;border-radius:20px !important}
+  .layout,.exam-layout,.grid,.authGrid,.resultGrid,.gl-cards,.summary-grid{grid-template-columns:1fr !important}
+  .dashboard,.topbar{position:static !important;top:auto !important;grid-template-columns:1fr !important;align-items:stretch !important}
+  .metric,.timer,.timerBox{min-height:auto !important}
+  .question-card{min-height:auto !important;padding-bottom:18px !important;overflow:visible !important}
+  .questionText,.question-text{font-size:1rem !important;line-height:1.65 !important;word-break:break-word}
+  #optionsBox{display:grid !important;gap:10px !important}
+  .option{padding:12px !important;align-items:flex-start !important}
+  .navRow,.nav-row{position:static !important;display:grid !important;grid-template-columns:1fr !important;gap:10px !important;margin-top:16px !important}
+  .navRow .btn,.nav-row .btn,.navRow button,.nav-row button,.finishBtn,#prevBtn,#nextBtn,#finishBtn{width:100% !important;min-height:48px !important}
+  .palette{position:static !important;top:auto !important;order:2 !important}
+  .pal-grid{grid-template-columns:repeat(5,minmax(0,1fr)) !important}
+  .setup{max-width:none !important}
+  input,select,button{font-size:16px !important}
+}
+@media (max-width: 480px){
+  .shell,.container{padding:10px !important}
+  .hero h1{font-size:1.35rem !important}
+  .questionText,.question-text{font-size:.98rem !important}
+  .pal-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+  .pal-btn{height:40px !important}
+}
+
+</style>
+  <script>
+window.QUESTION_BANK = {"GL 7-10": [{"id": 1, "gradeLevel": "GL 7-10", "question": "In accordance with Section 87(1) of the 1999 Constitution of the Federal Republic of Nigeria (as amended), the Auditor-General for the Federation can be removed from office by the President acting on an address supported by what majority of the Senate?", "options": ["Simple majority", "Two-thirds majority of all members of the National Assembly", "Two-thirds majority of the Senate", "Three-quarters majority of the Senate"], "correctAnswer": "C", "explanation": "The Constitution stipulates that the Auditor-General shall only be removed from office by the President following an address supported by a two-thirds majority of the Senate specifically for inability to discharge functions or for misconduct."}, {"id": 2, "gradeLevel": "GL 7-10", "question": "According to the ICAN Professional Code of Ethics, which fundamental principle requires a professional accountant to be straightforward and honest in all professional and business relationships?", "options": ["Objectivity", "Professional Behaviour", "Professional Competence and Due Care", "Integrity"], "correctAnswer": "D", "explanation": "Integrity implies not just honesty but also fair dealing and truthfulness in all professional and business relationships."}, {"id": 3, "gradeLevel": "GL 7-10", "question": "Section 85(4) of the 1999 Constitution empowers the Auditor-General for the Federation to perform what specific action regarding government statutory corporations and commissions?", "options": ["Conduct periodic checks", "Appoint their external auditors", "Audit their annual financial statements directly", "Determine their annual budget"], "correctAnswer": "A", "explanation": "While the Auditor-General does not audit the financial statements of statutory corporations directly, the Constitution grants the power to conduct periodic checks on these bodies."}, {"id": 4, "gradeLevel": "GL 7-10", "question": "Under ISA 210, which of the following is a mandatory element to be included in an audit engagement letter?", "options": ["The composition of the audit team", "The responsibilities of management", "A list of all planned substantive procedures", "The previous year's audit opinion"], "correctAnswer": "B", "explanation": "ISA 210 requires the engagement letter to specify the objective and scope of the audit, the responsibilities of the auditor, and the responsibilities of management."}, {"id": 5, "gradeLevel": "GL 7-10", "question": "A regularity audit, as defined in the OAuGF Regularity Audit Guide, encompasses which two types of audits?", "options": ["Performance and Value-for-Money audits", "Forensic and IT audits", "Financial and Compliance audits", "Internal and External audits"], "correctAnswer": "C", "explanation": "The term 'regularity audit' in the Nigerian public sector specifically refers to the combination of financial statement audits and compliance audits."}, {"id": 6, "gradeLevel": "GL 7-10", "question": "Pursuant to Federal Government Financial Regulation 107, who is responsible for collating, preparing, and publishing the statutory financial statements of the Federal Government?", "options": ["The Accountant-General of the Federation", "The Auditor-General for the Federation", "The Minister of Finance", "The Director-General of the Budget Office"], "correctAnswer": "A", "explanation": "The Accountant-General serves as the Chief Accounting Officer for receipts and payments and is mandated to prepare the nation's statutory financial statements."}, {"id": 7, "gradeLevel": "GL 7-10", "question": "The \"Value-for-Money\" (VFM) audit seeks to ascertain the level of economy, efficiency, and what other component?", "options": ["Profitability", "Accuracy", "Compliance", "Effectiveness"], "correctAnswer": "D", "explanation": "VFM or performance audits evaluate the three 'Es': economy (cost), efficiency (input-output ratio), and effectiveness (outcome achievement)."}, {"id": 8, "gradeLevel": "GL 7-10", "question": "When an auditor tests whether assets shown in the Statement of Financial Position actually exist at the end of the reporting period, which management assertion is being addressed?", "options": ["Completeness", "Existence", "Valuation", "Rights and Obligations"], "correctAnswer": "B", "explanation": "The existence assertion focuses on whether the assets, liabilities, and equity interests actually existed at the date of the financial statements."}, {"id": 9, "gradeLevel": "GL 7-10", "question": "In the filing system for audit documentation, which file contains information of continuing importance to succeeding audits, such as the legal structure of the entity?", "options": ["Current audit file", "Temporary audit file", "Permanent audit file", "Correspondence file"], "correctAnswer": "C", "explanation": "The permanent audit file contains records of matters of continuing significance, such as the Memorandum and Articles of Association or evaluation of internal controls."}, {"id": 10, "gradeLevel": "GL 7-10", "question": "According to ISA 240 and the ICAN Study Text, who has the primary responsibility for the prevention and detection of fraud within an organisation?", "options": ["Management and those charged with governance", "The External Auditor", "The Internal Audit Department", "The Financial Reporting Council of Nigeria"], "correctAnswer": "A", "explanation": "While auditors have a responsibility to detect material misstatements due to fraud, the primary responsibility for fraud prevention lies with management and governance."}, {"id": 11, "gradeLevel": "GL 7-10", "question": "The Federal Government of Nigeria has prescribed which financial reporting framework for all Ministries, Departments, and Agencies (MDAs)?", "options": ["IFRS (International Financial Reporting Standards)", "Nigerian Generally Accepted Accounting Principles", "Cash Basis Accounting", "IPSAS (International Public Sector Accounting Standards)"], "correctAnswer": "D", "explanation": "A National Treasury Circular mandated the implementation of IPSAS by all public sector entities to ensure uniformity and transparency in reporting."}, {"id": 12, "gradeLevel": "GL 7-10", "question": "Which body in the National Assembly is specifically responsible for considering the reports submitted by the Auditor-General for the Federation?", "options": ["The Senate Committee on Finance", "The Public Accounts Committee (PAC)", "The Appropriation Committee", "The Ethics and Privileges Committee"], "correctAnswer": "B", "explanation": "Section 85(5) of the Constitution requires the Auditor-General's report to be considered by the Public Accounts Committee of each House of the National Assembly."}, {"id": 13, "gradeLevel": "GL 7-10", "question": "Under the ICAN Code of Conduct, an auditor is required by law to disclose confidential client information to legal authorities in which of the following cases?", "options": ["When the auditor disagrees with management's accounting policy", "When the client is involved in a \"friendly\" takeover bid", "When the auditor has a reason to suspect money laundering or terrorism", "When the audit fee is overdue by more than six months"], "correctAnswer": "C", "explanation": "The duty of confidentiality is overridden by legal requirements to disclose information regarding crimes such as money laundering, terrorism, and drug trafficking."}, {"id": 14, "gradeLevel": "GL 7-10", "question": "What is the primary objective of a \"Compliance Audit\" in the public sector?", "options": ["To express an opinion on the truth and fairness of financial statements", "To evaluate the profitability of government projects", "To provide a second opinion on accounting treatments", "To assess adherence to parliamentary decisions, laws, and established codes"], "correctAnswer": "D", "explanation": "Compliance auditing focuses on whether the audited entity has complied with authorities such as laws, regulations, and agreed-upon terms."}, {"id": 15, "gradeLevel": "GL 7-10", "question": "Who appoints the external auditor for a statutory audit in Nigeria according to Section 401 of CAMA 2020?", "options": ["The shareholders at a general meeting", "The Board of Directors", "The Audit Committee", "The Auditor-General for the Federation"], "correctAnswer": "A", "explanation": "Shareholders are responsible for appointing the external auditor to express an opinion on the annual financial statements."}, {"id": 16, "gradeLevel": "GL 7-10", "question": "Which concept is defined as \"an attitude that includes a questioning mind and a critical assessment of audit evidence\"?", "options": ["Professional Ethics", "Professional Scepticism", "Professional Judgement", "Due Skill and Care"], "correctAnswer": "B", "explanation": "Professional scepticism is a core requirement for auditors, ensuring they remain alert to conditions indicating possible misstatement."}, {"id": 17, "gradeLevel": "GL 7-10", "question": "According to the Fiscal Responsibility Act 2007, the Federal Government must publish its audited accounts no later than how many months after the end of the financial year?", "options": ["Three months", "Four months", "Six months", "Nine months"], "correctAnswer": "C", "explanation": "Section 49(1) of the FRA 2007 mandates the publication of audited accounts within six months of the financial year-end."}, {"id": 18, "gradeLevel": "GL 7-10", "question": "ISA 220 deals with which aspect of the audit process?", "options": ["Audit Evidence", "Risk Assessment", "Planning an Audit", "Quality Control for an Audit of Financial Statements"], "correctAnswer": "D", "explanation": "ISA 220 sets out the specific responsibilities of the auditor regarding quality control procedures for an audit engagement."}, {"id": 19, "gradeLevel": "GL 7-10", "question": "Under ISA 701, what term describes matters that were of most significance in the audit of the financial statements of the current period?", "options": ["Emphasis of Matters", "Key Audit Matters (KAM)", "Other Information", "Material Uncertainties"], "correctAnswer": "B", "explanation": "Key Audit Matters are selected from matters communicated with those charged with governance and are included to make the report more informative."}, {"id": 20, "gradeLevel": "GL 7-10", "question": "Which component of audit risk is defined as the risk that the auditor's procedures will not detect a misstatement that exists and could be material?", "options": ["Detection Risk", "Inherent Risk", "Control Risk", "Sampling Risk"], "correctAnswer": "A", "explanation": "Audit risk is comprised of inherent risk, control risk, and detection risk; detection risk is the only component the auditor can directly influence."}, {"id": 21, "gradeLevel": "GL 7-10", "question": "Section 80 of the 1999 Constitution establishes which fund into which all revenues received by the Federation shall be paid?", "options": ["Federation Account", "Contingencies Fund", "Consolidated Revenue Fund (CRF)", "Development Fund"], "correctAnswer": "C", "explanation": "The Consolidated Revenue Fund is the primary fund for government receipts, and its operation is strictly regulated by the Constitution."}, {"id": 22, "gradeLevel": "GL 7-10", "question": "What is the primary benefit of carrying out an \"Interim Audit\"?", "options": ["To issue the final audit opinion earlier", "To reduce the audit fee for the client", "To satisfy the requirements of the Nigerian Stock Exchange", "To detect errors early and reduce the workload at year-end"], "correctAnswer": "D", "explanation": "Interim audits allow for the early detection of fraud and mistakes and the evaluation of internal control systems before the final audit."}, {"id": 23, "gradeLevel": "GL 7-10", "question": "Section 110 of the Financial Regulations grants both the Accountant-General and the Auditor-General what right?", "options": ["Right to dismiss accounting officers for fraud", "Free access to books of accounts and security documents", "Right to prepare the National Budget", "Right to approve all government contracts"], "correctAnswer": "B", "explanation": "Statutory officers must have unrestricted access to all records, returns, and information necessary to perform their constitutional functions."}, {"id": 24, "gradeLevel": "GL 7-10", "question": "Which threat to objectivity occurs when a member of the audit team has a close relationship with a director of the client company?", "options": ["Familiarity threat", "Self-interest threat", "Advocacy threat", "Intimidation threat"], "correctAnswer": "A", "explanation": "A familiarity threat arises when, due to a long or close relationship, an auditor becomes too sympathetic to the client's interests."}, {"id": 25, "gradeLevel": "GL 7-10", "question": "The independent auditor's report must have a title that clearly indicates it is the report of an \"independent auditor\" to distinguish it from what?", "options": ["Reports issued by the Accountant-General", "Internal management reports", "The annual report of the Chairman", "Reports issued by other auditors such as internal auditors"], "correctAnswer": "D", "explanation": "ISA 700 requires the title to include the word 'independent' to affirm that the auditor has met all relevant ethical requirements regarding independence."}, {"id": 26, "gradeLevel": "GL 7-10", "question": "Pursuant to Financial Regulation 107, which of the following is NOT a statutory function of the Accountant-General of the Federation?", "options": ["Collate, prepare, and publish statutory financial statements", "Conduct periodic checks on all government statutory corporations and commissions", "Manage Federal Government investments", "Maintain and operate the accounts of the Consolidated Revenue Fund"], "correctAnswer": "B", "explanation": "Conducting periodic checks on statutory corporations is a mandate of the Auditor-General for the Federation under Section 85(4) of the 1999 Constitution and FR 109(ii)(h). The Accountant-General is responsible for the financial administration and management of government funds."}, {"id": 27, "gradeLevel": "GL 7-10", "question": "Under the Fiscal Responsibility Act 2007, the Medium-Term Expenditure Framework (MTEF) must contain a consolidated debt statement and which other essential document?", "options": ["A list of all civil servants on the payroll", "A detailed procurement plan for the next five years", "A Fiscal Risk Appendix evaluating risks to the annual budget", "The Auditor-General’s performance report for the previous year"], "correctAnswer": "C", "explanation": "Sections 11-17 of the FRA 2007 mandate that the MTEF must include a macro-economic framework, a fiscal strategy paper, an expenditure/revenue framework, a consolidated debt statement, and a Fiscal Risk Appendix."}, {"id": 28, "gradeLevel": "GL 7-10", "question": "Which body is currently responsible for handling matters of recruitment, promotion, and discipline of staff within the Office of the Auditor-General for the Federation (OAuGF)?", "options": ["The National Council on Public Procurement", "The Office of the Head of the Civil Service of the Federation", "The Federal Audit Service Commission", "The Federal Civil Service Commission"], "correctAnswer": "D", "explanation": "The SAI Performance Report notes that the AuGF does not have full autonomy over human resources, as the Federal Civil Service Commission (FCSC) is constitutionally responsible for the recruitment, promotion, and discipline of staff."}, {"id": 29, "gradeLevel": "GL 7-10", "question": "During the \"Detailed Planning and Fieldwork\" (DPF) stage of a regularity audit, which document is specifically used to document information requests and track outstanding audit evidence?", "options": ["Evidence Tracking Sheet (Working Paper DPF 5)", "Lead Schedule on component level", "Detailed Audit Program", "Audit Summary Memorandum"], "correctAnswer": "A", "explanation": "The OAuGF Regularity Audit Guide specifies that DPF 5 (Evidence Tracking Sheet) is an administrative working paper designed to track information requests and outstanding evidence for further action."}, {"id": 30, "gradeLevel": "GL 7-10", "question": "When an auditor performs a \"Completeness\" test for Property, Plant, and Equipment (PPE), which of the following is the most appropriate procedure?", "options": ["Select a sample of assets from the Fixed Asset Register and physically verify them", "Trace a sample of physical assets from the office floor to the Fixed Asset Register", "Recalculate the depreciation charge for the current year", "Verify the title deeds of buildings in the entity's name"], "correctAnswer": "B", "explanation": "To test for completeness, the auditor traces from the physical existence to the accounting records to ensure no assets were omitted. Tracing from the register to the floor (Option A) tests for existence."}, {"id": 31, "gradeLevel": "GL 7-10", "question": "In Nigerian public sector accounting, \"Unallocated Stores\" are those for which the final vote of charge cannot be stated at the time of purchase and are held on charge by:", "options": ["Estimated market value only", "Numerical basis only", "A temporary suspense account", "Both book value and quantity"], "correctAnswer": "D", "explanation": "According to FR 2110 and the Regularity Audit Guide, unallocated stores are held for general stock and must be recorded by both quantity and values until they are issued."}, {"id": 32, "gradeLevel": "GL 7-10", "question": "Section 85(6) of the 1999 Constitution provides that the Auditor-General for the Federation shall not be subject to the direction or control of any other authority or person. This provision primarily guarantees:", "options": ["Administrative independence", "Financial independence", "Operational independence", "Legislative immunity"], "correctAnswer": "C", "explanation": "This constitutional provision guarantees a high degree of initiative and operational autonomy to the AuGF concerning the mandate and function of the office."}, {"id": 33, "gradeLevel": "GL 7-10", "question": "According to Financial Regulation 2534, a Permanent Board of Survey and Enquiry investigating losses of Federal funds must have a President who is not below which salary grade level?", "options": ["Grade Level 15", "Grade Level 14", "Grade Level 13", "Grade Level 12"], "correctAnswer": "A", "explanation": "The Financial Regulations stipulate that the President of the Board of Survey and Enquiry shall not be below salary grade level 15."}, {"id": 34, "gradeLevel": "GL 7-10", "question": "Under IPSAS 33 (First-time Adoption of Accrual Basis IPSAS), what is the maximum transition relief period allowed for the recognition and measurement of certain assets and liabilities?", "options": ["One year", "Three years", "Five years", "Ten years"], "correctAnswer": "B", "explanation": "IPSAS 33 provides a transition relief (exemption) period of up to three years from the date of adoption (which was January 1, 2016, for Nigeria) to allow entities time to develop reliable models for recognition."}, {"id": 35, "gradeLevel": "GL 7-10", "question": "In a \"Value-for-Money\" (VFM) audit, the component defined as \"the relationship between the output from goods or services and the resources used to produce them\" is:", "options": ["Economy", "Effectiveness", "Accuracy", "Efficiency"], "correctAnswer": "D", "explanation": "Efficiency focuses on the input-output ratio, ensuring that the maximum output is obtained from the resources used, or that minimum resources are used for a specific output."}, {"id": 36, "gradeLevel": "GL 7-10", "question": "According to the ICAN Professional Code of Ethics, what is the required first step for an auditor who suspects a case of Non-Compliance with Laws and Regulations (NOCLAR)?", "options": ["Document the matter and evaluate the appropriate course of action", "Resign from the engagement and inform the media", "Report the suspicion only to the entity's Bankers", "Issue an adverse audit opinion immediately"], "correctAnswer": "A", "explanation": "Auditors are required to assess ethical conflicts and suspected NOCLAR by documenting the issues and determining the correct response, which may include reporting to those charged with governance or legal authorities."}, {"id": 37, "gradeLevel": "GL 7-10", "question": "Which of the following documents is most likely to be found in the Permanent Audit File rather than the Current Audit File?", "options": ["Analysis of current year ledger balances", "Current year management representation letter", "The enabling Act or Memorandum and Articles of Association", "Audit programs for the current financial period"], "correctAnswer": "C", "explanation": "The permanent audit file contains information of continuing importance, such as the legal structure, organizational chart, and accounting system evaluations."}, {"id": 38, "gradeLevel": "GL 7-10", "question": "Pursuant to the revised procurement thresholds, which authority is empowered to approve contracts for goods worth N100 million and above?", "options": ["Ministerial Tenders Board", "Bureau of Public Procurement (BPP) and Federal Executive Council (FEC)", "Parastatal Tenders Board", "The Accounting Officer"], "correctAnswer": "B", "explanation": "Guidelines issued by the Secretary to the Government of the Federation state that contracts for goods and non-consultant services of N100 million and above require BPP \"No Objection\" and approval by the FEC."}, {"id": 39, "gradeLevel": "GL 7-10", "question": "According to ISSAI 1700, the independent auditor’s report must include a section titled \"Auditor’s Responsibility\" which specifically refers to:", "options": ["The list of all audit team members", "A guarantee of the absolute accuracy of the financial statements", "The fact that the audit fee has been paid", "Compliance with ethical requirements (IFAC/INTOSAI Code of Ethics)"], "correctAnswer": "D", "explanation": "The Auditor's Responsibility section must include a specific reference to the requirement to comply with relevant ethical requirements and explain the nature of reasonable assurance."}, {"id": 40, "gradeLevel": "GL 7-10", "question": "Financial Regulation 1701 mandates the establishment of an Internal Audit Unit. Who is responsible for the control and supervision of the pool of Internal Auditors in Federal Ministries?", "options": ["The Accountant-General of the Federation", "The Auditor-General for the Federation", "The Minister of Finance", "The Chairman of the Public Accounts Committee"], "correctAnswer": "A", "explanation": "The Accountant-General of the Federation carries out the control and supervision of the pool of Internal Auditors in Federal MDAs and monitors their duties."}, {"id": 41, "gradeLevel": "GL 7-10", "question": "As per ISSAI 1230, audit documentation should be prepared in such detail that:", "options": ["The client can use it as their primary accounting record", "It can be sold to other firms as a template", "An experienced auditor with no previous connection to the audit can understand the work done", "It replaces the need for a final audit report"], "correctAnswer": "C", "explanation": "ISSAI 1230 requires that documentation be sufficient to enable an experienced auditor to understand the nature, timing, and extent of procedures, evidence obtained, and conclusions reached."}, {"id": 42, "gradeLevel": "GL 7-10", "question": "When an Accounting Officer (Permanent Secretary) is summoned before the Public Accounts Committee (PAC), they are primarily required to:", "options": ["Submit the draft national budget", "Answer audit queries and explain irregularities noted by the Auditor-General", "Appoint new staff for the Internal Audit unit", "Finalize the procurement plan for the Ministry"], "correctAnswer": "B", "explanation": "The Accounting Officer is personally responsible for appearing before the PAC to answer audit queries relating to their ministry or agency."}, {"id": 43, "gradeLevel": "GL 7-10", "question": "Financial Regulation 124 states that all public officers are \"pecuniarily responsible\" for the performance of their duties. This term means the officer is:", "options": ["Immune from prosecution during their tenure", "Only responsible for the collection of revenue", "Eligible for a performance-based bonus annually", "Liable to make good any losses or inaccuracies in the accounts under their authority"], "correctAnswer": "D", "explanation": "Pecuniary responsibility implies that officers are financially liable for any inaccuracies in accounts rendered by them or shortcomings in the collection/custody of public moneys."}, {"id": 44, "gradeLevel": "GL 7-10", "question": "In the SAI Performance Report, the SAI-PMF framework used to assess the OAuGF categorizes indicators into \"Domains.\" Which Domain focuses on \"Audit Quality and Reporting\"?", "options": ["Domain A", "Domain B", "Domain C", "Domain D"], "correctAnswer": "C", "explanation": "The SAI-PMF framework dimensions identify Domain C as the area covering the core functions of audit quality and reporting."}, {"id": 45, "gradeLevel": "GL 7-10", "question": "Section 85(3) of the 1999 Constitution prevents the Auditor-General from auditing statutory corporations directly but requires him to provide them with:", "options": ["A list of auditors qualified to be appointed as external auditors and fee guidelines", "The internal audit manual of the Federal Government", "A grant from the Consolidated Revenue Fund to pay for the audit", "The signatures of the members of the Senate Public Accounts Committee"], "correctAnswer": "A", "explanation": "The AuGF must provide corporations with a list of qualified auditors and guidelines on the level of fees to be paid to external auditors."}, {"id": 46, "gradeLevel": "GL 7-10", "question": "As defined in FR 115, a \"Sub-Accounting Officer\" is an officer entrusted with the receipt and disbursement of public money who is required to keep:", "options": ["The General Ledger of the Federation", "One of the recognized Cash Books", "The master list of all government assets", "A record of all ministerial board meetings"], "correctAnswer": "B", "explanation": "A Sub-Accounting Officer (e.g., a Federal Pay Officer) is an officer required to keep one of the recognized Cash Books, the transactions of which are subsequently embodied in the final accounts."}, {"id": 47, "gradeLevel": "GL 7-10", "question": "According to the Financial Regulations, in the event of the loss of an already raised and signed payment voucher, what is the mandatory procedure?", "options": ["Raise a fresh voucher with the same number immediately", "Photocopy the duplicate voucher and use it for payment", "Issue a verbal warning to the cashier", "Follow the formal \"Loss of Funds\" procedure under FR Chapter 25"], "correctAnswer": "D", "explanation": "FR 630 and 2501 dictate that the loss of a payment voucher is treated as a loss of public funds, necessitating the procedures laid down for investigating such losses."}, {"id": 48, "gradeLevel": "GL 7-10", "question": "The Fiscal Responsibility Act 2007 stipulates that borrowing by any tier of government shall solely be applied towards:", "options": ["Recurrent expenditure such as salaries and overheads", "Humanitarian aids and grants to foreign nations", "Long-term capital expenditures", "Debt cancellation for local contractors"], "correctAnswer": "C", "explanation": "The Act requires that the proceeds of any borrowing shall solely be applied towards long-term capital expenditures."}, {"id": 49, "gradeLevel": "GL 7-10", "question": "What is the primary purpose of calculating \"Planning Materiality\" (Working Paper SP 1) in the strategic planning phase of a regularity audit?", "options": ["To determine the quantitative and qualitative threshold for misstatements", "To allocate the audit budget among team members", "To decide the final audit opinion before fieldwork begins", "To list the names of staff suspected of fraud"], "correctAnswer": "A", "explanation": "Planning materiality involves the calculation of a quantitative amount and the consideration of qualitative factors that influence the auditor's judgment during the audit process."}, {"id": 50, "gradeLevel": "GL 7-10", "question": "Which threat to independence occurs when an auditor is auditing their own work or work performed by their previous employer while they were in a position to influence that work?", "options": ["Familiarity threat", "Self-review threat", "Advocacy threat", "Intimidation threat"], "correctAnswer": "B", "explanation": "A self-review threat arises when a firm or a member of the audit team reviews their own work or work performed by someone in the firm."}], "GL 12-14": [{"id": 1, "gradeLevel": "GL 12-14", "question": "Under ISA 200, professional scepticism is defined as an attitude that includes a questioning mind and a critical assessment of audit evidence. Which of the following is a key requirement when an auditor identifies conditions that may indicate a material misstatement due to fraud?", "options": ["Relying on management's representations as the primary source of truth.", "Remaining alert for evidence that contradicts other audit evidence obtained.", "Disregarding minor inconsistencies if they do not impact the bottom line.", "Assuming management is always honest unless proven otherwise by a court of law."], "correctAnswer": "B", "explanation": "Professional scepticism requires auditors to be alert for evidence that contradicts other evidence and to critically assess the reliability of documents and responses to inquiries."}, {"id": 2, "gradeLevel": "GL 12-14", "question": "According to IPSAS 33 (First-time Adoption of Accrual Basis IPSAS), what is the specific duration of the transition relief period granted to Nigerian Public Sector Entities to develop reliable models for the recognition and measurement of certain assets and liabilities?", "options": ["One year from the date of adoption.", "Two years from the date of adoption.", "Five years from the date of adoption.", "Three years from the date of adoption."], "correctAnswer": "D", "explanation": "IPSAS 33 allows a transition relief period of up to three years to provide entities with sufficient time to develop models for recognizing and measuring assets/liabilities like PPE and social benefits."}, {"id": 3, "gradeLevel": "GL 12-14", "question": "In the OAuGF Regularity Audit Guide, which specific working paper is used during the Strategic Planning phase to document the determination of quantitative and qualitative materiality levels?", "options": ["Working Paper SP 1", "Working Paper PE 1", "Working Paper DPF 1", "Working Paper AS 1"], "correctAnswer": "A", "explanation": "Working Paper SP 1 is the mandatory document for the determination of overall planning materiality during the strategic planning stage."}, {"id": 4, "gradeLevel": "GL 12-14", "question": "The \"Audit Expectation Gap\" is often divided into the \"Reasonable Gap\" and the \"Performance Gap.\" Which component of the Performance Gap relates to auditors not following existing standards?", "options": ["The Reasonableness Gap", "The Standard-setting Gap", "The Deficient Performance Gap", "The Communication Gap"], "correctAnswer": "C", "explanation": "The Performance Gap consists of the deficient standards gap (standards are insufficient) and the deficient performance gap (auditors fail to comply with existing standards)."}, {"id": 5, "gradeLevel": "GL 12-14", "question": "Section 87(1) of the 1999 Constitution of the Federal Republic of Nigeria stipulates that the Auditor-General for the Federation shall only be removed from office by the President acting on an address supported by what majority of the Senate?", "options": ["A simple majority of the Senate.", "Two-thirds majority of the National Assembly.", "Two-thirds majority of the Senate.", "Three-quarters majority of the Senate."], "correctAnswer": "C", "explanation": "The Constitution requires an address supported by a two-thirds majority of the Senate specifically for inability to discharge functions or for misconduct."}, {"id": 6, "gradeLevel": "GL 12-14", "question": "When planning an audit under ISA 320, the auditor sets a lower amount than materiality for the financial statements as a whole to reduce the probability that the aggregate of uncorrected/undetected misstatements exceeds materiality. This is known as:", "options": ["Planning Materiality", "Performance Materiality", "Tolerable Error", "Specific Materiality"], "correctAnswer": "B", "explanation": "Performance materiality is the amount set by the auditor at less than materiality for the financial statements as a whole to manage the risk of aggregated misstatements."}, {"id": 7, "gradeLevel": "GL 12-14", "question": "Under ISA 701, Key Audit Matters (KAM) are those matters that, in the auditor’s professional judgement, were of most significance in the audit. For which type of entities in Nigeria is the reporting of KAMs currently mandatory?", "options": ["All Small and Medium Enterprises (SMEs).", "Only Federal Government Ministries.", "All Private Limited Liability Companies.", "Listed entities and those required by law or regulation."], "correctAnswer": "D", "explanation": "KAMs are a standard element of unmodified auditor's reports for listed companies and other entities where required by regulation, such as the Financial Reporting Council of Nigeria."}, {"id": 8, "gradeLevel": "GL 12-14", "question": "The Supreme Audit Institution (SAI) Performance Report notes that the OAuGF does not have full autonomy over its Human Resources. Which body is constitutionally responsible for the recruitment, promotion, and discipline of OAuGF staff?", "options": ["The Federal Civil Service Commission (FCSC).", "The Office of the Head of the Civil Service of the Federation.", "The National Assembly Service Commission.", "The Federal Audit Service Commission."], "correctAnswer": "A", "explanation": "The FCSC is constitutionally independent in its staff recruitment and discipline process for government offices, including the OAuGF."}, {"id": 9, "gradeLevel": "GL 12-14", "question": "Under the ICAN Professional Code of Ethics regarding Non-Compliance with Laws and Regulations (NOCLAR), what is the first responsibility of an auditor who suspects an illegal act?", "options": ["Resign from the engagement immediately.", "Obtain an understanding of the matter and advise management.", "Report the matter to the Economic and Financial Crimes Commission (EFCC) without informing the client.", "Issue an adverse audit opinion."], "correctAnswer": "B", "explanation": "The auditor must first obtain an understanding and advise management to take appropriate and timely actions to rectify or mitigate the consequences."}, {"id": 10, "gradeLevel": "GL 12-14", "question": "ISSAI 1220 (Quality Control for an Audit of Financial Statements) requires that the engagement partner must take responsibility for the overall quality of the audit. This includes ensuring that:", "options": ["The audit fee is paid in full before the report is signed.", "The client's profit matches the budgeted figures.", "The audit documentation is sold to other firms for benchmarking.", "Appropriate consultation takes place on difficult or contentious matters."], "correctAnswer": "D", "explanation": "The engagement partner must ensure that the team has undertaken adequate consultation on difficult matters and that conclusions are implemented."}, {"id": 11, "gradeLevel": "GL 12-14", "question": "Under ISA 600, when an auditor performs work on the financial information of a component for a group audit, the group engagement team is required to:", "options": ["Delegate all responsibility for the group opinion to the component auditor.", "Only audit components that are located in Nigeria.", "Determine the level of involvement in the work of component auditors.", "Request the component auditor to sign the final group audit report."], "correctAnswer": "C", "explanation": "The group team must determine the nature, timing, and extent of its involvement in the work performed by component auditors."}, {"id": 12, "gradeLevel": "GL 12-14", "question": "According to the Fiscal Responsibility Act 2007, the Federal Government is required to publish its audited accounts in the mass media no later than how many months following the end of each financial year?", "options": ["Six months.", "Nine months.", "Twelve months.", "Three months."], "correctAnswer": "A", "explanation": "Section 49(1) of the FRA 2007 mandates the publication of audited accounts no later than six months following the end of the financial year."}, {"id": 13, "gradeLevel": "GL 12-14", "question": "Pursuant to the Public Procurement Act 2007, which body is the regulatory authority responsible for monitoring and oversight of public procurement in Nigeria?", "options": ["The Federal Tenders Board.", "The Bureau of Public Procurement (BPP).", "The Accountant-General of the Federation.", "The Public Accounts Committee."], "correctAnswer": "B", "explanation": "The BPP is the regulatory authority responsible for monitoring, oversight, and certifying Federal Government procurement."}, {"id": 14, "gradeLevel": "GL 12-14", "question": "In a Value-for-Money (VFM) audit, \"Economy\" is best described as:", "options": ["The relationship between input and output.", "The extent to which an entity has achieved its desired objectives.", "The audit of cash balances at the end of the year.", "Minimising the cost of resources used for an activity, having regard to appropriate quality."], "correctAnswer": "D", "explanation": "Economy focuses on obtaining inputs at the cheapest price while maintaining quality."}, {"id": 15, "gradeLevel": "GL 12-14", "question": "Under ISA 610, the external auditor may use the work of the internal audit function if:", "options": ["The internal auditor is a relative of the external auditor.", "The external auditor wants to reduce the audit fee significantly.", "The internal audit function's organizational status and objectivity support its use.", "The internal auditor agrees to take over the responsibility for the final audit opinion."], "correctAnswer": "C", "explanation": "The external auditor must evaluate the objectivity, competence, and systematic approach of the internal audit function before relying on their work."}, {"id": 16, "gradeLevel": "GL 12-14", "question": "ISA 540 (Auditing Accounting Estimates) was revised to improve the rigor of auditing estimates. Which of the following is an auditor required to evaluate regarding identified significant risks?", "options": ["How management has considered alternative assumptions or outcomes.", "Whether management's personal bank accounts are linked to the estimates.", "If the estimate was prepared by a junior staff member without supervision.", "Whether the estimate can be rounded up to the nearest million for simplicity."], "correctAnswer": "A", "explanation": "For significant risks, the auditor must evaluate how management addressed estimation uncertainty, including alternative assumptions."}, {"id": 17, "gradeLevel": "GL 12-14", "question": "In Nigerian public sector accounting, \"Allocated Stores\" are those for which the cost is:", "options": ["Held in a suspense account until the end of the year.", "Charged to the final sub-head of expenditure immediately upon purchase.", "Determined only after a Board of Survey inspection.", "Borne by the Office of the Accountant-General directly."], "correctAnswer": "B", "explanation": "Allocated stores are those issued to a specific service or project, and their cost is charged to the relevant sub-head of expenditure at the time of purchase."}, {"id": 18, "gradeLevel": "GL 12-14", "question": "According to the Advanced Audit and Assurance text, what is a primary advantage of Digital Forensics in a fraud investigation?", "options": ["It eliminates the need for an auditor's report.", "It guarantees that the suspect will confess immediately.", "It allows the auditor to delete incriminating emails remotely.", "It facilitates the preservation of evidence by following the chain of custody."], "correctAnswer": "D", "explanation": "Digital forensics facilitates the preparation of reports and preserves evidence by strictly following the chain of custody."}, {"id": 19, "gradeLevel": "GL 12-14", "question": "According to Financial Regulation 2534, a Permanent Board of Survey and Enquiry investigating losses of Federal funds must be convened by the:", "options": ["Auditor-General for the Federation.", "Minister of Finance.", "Accounting Officer (Permanent Secretary) of the Ministry.", "Chairman of the Federal Civil Service Commission."], "correctAnswer": "C", "explanation": "The Accounting Officer is responsible for convening the Board of Enquiry when circumstances warrant an investigation into losses of funds or stores."}, {"id": 20, "gradeLevel": "GL 12-14", "question": "ISA 315 identifies five components of an internal control system. Which component includes the \"tone at the top\" and management's commitment to competence?", "options": ["The Control Environment.", "Control Activities.", "The Information System.", "Monitoring of Controls."], "correctAnswer": "A", "explanation": "The Control Environment includes management's participation, ethical values, and organizational structure."}, {"id": 21, "gradeLevel": "GL 12-14", "question": "Which ethical threat arises when a professional accountant’s judgement is influenced by a close relationship with an audit client's director?", "options": ["Self-interest threat.", "Familiarity threat.", "Advocacy threat.", "Intimidation threat."], "correctAnswer": "B", "explanation": "A familiarity threat occurs when an auditor becomes too sympathetic to a client's interests due to a long or close relationship."}, {"id": 22, "gradeLevel": "GL 12-14", "question": "Under ISA 560, if the auditor becomes aware of a fact after the financial statements have been issued that would have caused them to amend the report, they should:", "options": ["Ignore the fact as the audit is already completed.", "Inform only the Internal Audit department.", "Resign from the firm immediately to avoid liability.", "Discuss the matter with management and determine if the financial statements need amendment."], "correctAnswer": "D", "explanation": "The auditor must discuss the matter with management and, if necessary, audit the amendments and issue a revised audit report."}, {"id": 23, "gradeLevel": "GL 12-14", "question": "The OAuGF Regularity Audit Guide defines a \"Regularity Audit\" as encompassing which two types of audits?", "options": ["Forensic and IT Audits.", "Performance and Value-for-Money Audits.", "Financial Audit and Compliance Audit.", "Internal and External Audits."], "correctAnswer": "C", "explanation": "In the public sector, a regularity audit is the integration of financial statement audits and compliance with laws and regulations."}, {"id": 24, "gradeLevel": "GL 12-14", "question": "When an auditor is unable to obtain sufficient appropriate audit evidence and the potential effects of undetected misstatements could be both material and pervasive, the auditor should issue a:", "options": ["Disclaimer of Opinion.", "Adverse Opinion.", "Qualified ('Except for') Opinion.", "Emphasis of Matter Paragraph."], "correctAnswer": "A", "explanation": "A disclaimer of opinion is required when the auditor cannot obtain evidence and the uncertainty is pervasive to the financial statements."}, {"id": 25, "gradeLevel": "GL 12-14", "question": "The Public Accounts Committee (PAC) of the National Assembly has the primary statutory role of:", "options": ["Appointing the Auditor-General for the Federation.", "Studying and examining reports submitted by the Auditor-General.", "Preparing the Federal Government’s annual budget.", "Directly managing the Consolidated Revenue Fund."], "correctAnswer": "B", "explanation": "The PAC is a statutory body established to consider audit reports and make recommendations regarding fraud or misappropriation of public funds."}, {"id": 26, "gradeLevel": "GL 12-14", "question": "Which investment appraisal technique is generally considered superior in the public sector because it accounts for the time value of money and directly measures the absolute increase in net wealth?", "options": ["Accounting Rate of Return (ARR)", "Net Present Value (NPV)", "Payback Period", "Internal Rate of Return (IRR)"], "correctAnswer": "B", "explanation": "NPV is considered the most reliable method for project appraisal as it uses cash flows rather than accounting profits, considers the time value of money, and provides a clear indicator of whether a project adds value to the entity."}, {"id": 27, "gradeLevel": "GL 12-14", "question": "Under IPSAS 4 (The Effects of Changes in Foreign Exchange Rates), where should an auditor expect an entity to recognise exchange differences arising on the settlement of monetary items at rates different from those at which they were initially recorded?", "options": ["Directly in the Statement of Changes in Net Assets/Equity", "In the Cash Flow Statement under investing activities", "In the Statement of Financial Position under non-current liabilities", "In the Statement of Financial Performance for the period"], "correctAnswer": "D", "explanation": "IPSAS 4 requires that exchange differences arising from the translation or settlement of monetary items be recognised as revenue or expenses in the Statement of Financial Performance (surplus or deficit) in the period they arise."}, {"id": 28, "gradeLevel": "GL 12-14", "question": "Pursuant to Financial Regulation 2502, if a cash loss of N50,000 or below occurs without fraud or theft, which officer has the personal power to surcharge the responsible staff (provided they are GL 10 or below)?", "options": ["The Accounting Officer (Permanent Secretary)", "The Accountant-General of the Federation", "The Auditor-General for the Federation", "The Chairman of the Federal Civil Service Commission"], "correctAnswer": "A", "explanation": "The Accounting Officer is personally empowered to surcharge responsible officers up to the full amount for minor cash losses (N50,000 or below) not involving fraud, provided the officer is not above Grade Level 10 [10, 575; 7, 125]."}, {"id": 29, "gradeLevel": "GL 12-14", "question": "According to ISA 501 and the OAuGF Regularity Audit Guide, if inventory is material to the financial statements, the auditor is required to attend physical inventory counting unless:", "options": ["The client has an automated inventory system.", "The warehouse is located outside the Federal Capital Territory.", "Attendance is impracticable.", "The internal audit department has already performed the count."], "correctAnswer": "C", "explanation": "ISA 501 stipulates that the auditor must obtain sufficient evidence regarding the existence of inventory by attending the count unless it is impracticable due to factors like the nature or location of the inventory [3, 62; 9, 62]."}, {"id": 30, "gradeLevel": "GL 12-14", "question": "Which characteristic best distinguishes a principle-based approach to professional ethics from a rule-based approach?", "options": ["It relies on a comprehensive checklist of specific forbidden actions.", "It requires the application of professional judgement to evaluate the spirit of the law.", "It ensures that auditors only comply with the minimum legal requirements.", "It eliminates the need for auditors to assess threats to independence."], "correctAnswer": "B", "explanation": "Unlike rule-based systems that provide specific \"do's and don'ts,\" a principle-based approach requires auditors to apply fundamental principles and judgement to address ethical dilemmas and identify threats [3, 41; 2, 103]."}, {"id": 31, "gradeLevel": "GL 12-14", "question": "The SAI Performance Report highlights that the Auditor-General’s authority to access books, records, and returns of all offices and courts of the Federation is primarily derived from which legal source?", "options": ["The Finance (Control and Management) Act of 1958", "The Public Procurement Act 2007", "The Financial Regulations 2009", "Section 85(2) of the 1999 Constitution (as amended)"], "correctAnswer": "D", "explanation": "Section 85(2) of the Constitution provides the broad mandate for the AuGF to audit public accounts and grants constitutional right of access to all necessary documents [8, 175; 10, 390]."}, {"id": 32, "gradeLevel": "GL 12-14", "question": "During pre-engagement activities, which specific OAuGF working paper is used to conclude on the audit team’s collective ability and professional skills necessary to perform the assignment?", "options": ["Staff Competency Matrix (Working Paper PE 4)", "Team Agreement (Working Paper PE 5)", "Budgeted v Actual hours (Working Paper PE 1)", "Code of Ethics Declaration (Working Paper PE 2)"], "correctAnswer": "A", "explanation": "Working Paper PE 4 is the mandatory document used to evaluate whether the team possesses the required competence and to identify training needs."}, {"id": 33, "gradeLevel": "GL 12-14", "question": "According to the Advanced Audit and Assurance text, what is a primary benefit of using Blockchain technology in an audit environment?", "options": ["It allows management to edit historical transactions easily.", "It centralises data control exclusively within the Internal Audit unit.", "It provides an immutable and transparent distributed ledger of transactions.", "It reduces the auditor's responsibility for detecting material fraud."], "correctAnswer": "C", "explanation": "Blockchain's distributed ledger technology provides an immutable record of transactions, which enhances transparency and can facilitate real-time auditing and assurance [2, 5; 3, 41]."}, {"id": 34, "gradeLevel": "GL 12-14", "question": "Under the Public Procurement Act 2007, a natural person (not being a public officer) who contravenes the provisions of the Act is liable on conviction to a term of imprisonment of:", "options": ["1 to 3 calendar years", "5 to 10 calendar years without an option of fine", "Not less than 15 years", "A maximum of 6 months"], "correctAnswer": "B", "explanation": "Section 58 of the PPA 2007 (and PSAF text) stipulates that natural persons face 5 to 10 years imprisonment for contraventions, whereas legal persons (firms) face debarment and 25% fines."}, {"id": 35, "gradeLevel": "GL 12-14", "question": "According to IPSAS 12, which of the following best defines \"Inventories\" in a public sector context?", "options": ["Assets held for long-term rental income or capital appreciation.", "Assets awaiting disposal due to irreparable damage from a fire.", "Assets held for sale or distribution in the ordinary course of business.", "Goods and services belonging to third parties stored on the entity's site."], "correctAnswer": "C", "explanation": "IPSAS 12 defines inventories as assets held for sale, in the process of production for sale/distribution, or to be consumed in the production of goods/services."}, {"id": 36, "gradeLevel": "GL 12-14", "question": "Pursuant to Financial Regulation 236, revenue paid into MDA accounts for Internally Generated Revenue (IGR) must be transferred to the Consolidated Revenue Fund (CRF) by what deadline?", "options": ["On or before the 15th of the month following collection", "Within 24 hours of receipt by the Revenue Collector", "On the last working day of each financial quarter", "No later than 30 days after the end of the financial year"], "correctAnswer": "A", "explanation": "The Financial Regulations require that MDAs remit all internally generated revenue to the CRF account by the 15th day of the following month."}, {"id": 37, "gradeLevel": "GL 12-14", "question": "Under ISA 230 (Audit Documentation), the auditor is generally required to complete the assembly of the final audit file no later than:", "options": ["30 days after the end of the financial year.", "The date the financial statements are issued to shareholders.", "60 days after the date of the auditor’s report.", "The commencement of the subsequent year’s interim audit."], "correctAnswer": "C", "explanation": "ISA 230 specifies an appropriate time limit for assembly, which is ordinarily not more than 60 days after the date of the auditor's report."}, {"id": 38, "gradeLevel": "GL 12-14", "question": "In a Value-for-Money (VFM) audit, the term \"Effectiveness\" is defined as:", "options": ["Minimising the cost of resources used for an activity.", "The extent to which an entity has achieved its desired objectives or outcomes.", "The input-output ratio of a specific production process.", "The arithmetic accuracy of the financial records under review."], "correctAnswer": "B", "explanation": "Effectiveness focuses on the \"outcomes\" and whether the intended results of a policy or project were actually achieved."}, {"id": 39, "gradeLevel": "GL 12-14", "question": "According to the ICAN Study Text, which statement is TRUE regarding written representations (ISA 580)?", "options": ["They are the best and most reliable source of audit evidence.", "They can replace the need for substantive testing in material areas.", "They should be sent directly to the National Assembly by management.", "They should be used only when there is other substantive evidence to complement it."], "correctAnswer": "D", "explanation": "Written representations are a necessary source of evidence but are not a substitute for other procedures and should complement them."}, {"id": 40, "gradeLevel": "GL 12-14", "question": "A key distinction between the EFCC and the ICPC regarding their jurisdiction over financial crimes in Nigeria is that:", "options": ["ICPC is limited to offences committed from the year 2000 onwards.", "EFCC only handles crimes involving public sector officials.", "EFCC requires a court order to prosecute, while ICPC does not.", "ICPC handles money laundering, while EFCC handles embezzlement."], "correctAnswer": "A", "explanation": "The ICPC Act 2000 has a time limitation (commencing from year 2000), whereas the EFCC has no such time limitation for the crimes it investigates."}, {"id": 41, "gradeLevel": "GL 12-14", "question": "To gain assurance about the completeness of trade payables during fieldwork, the auditor should primarily perform which procedure?", "options": ["Recalculate the depreciation charge for the current year.", "Verify the existence of non-current assets through physical inspection.", "Confirm that the useful life of a patent is appropriate.", "Perform \"Cash after date\" testing, tracing payments to period-end balances."], "correctAnswer": "D", "explanation": "Completeness testing for payables involves identifying payments made after year-end and tracing them back to ensure they were recorded if the obligation existed at year-end."}, {"id": 42, "gradeLevel": "GL 12-14", "question": "In the OAuGF Regularity Audit Guide, what is the primary purpose of an Audit Directive (Working Paper AP 2)?", "options": ["To set the daily travel allowance for team members.", "To instruct the audit team on specific transversal themes identified for the year.", "To provide a list of MDA staff suspected of gross misconduct.", "To announce the date for the Public Accounts Committee hearing."], "correctAnswer": "B", "explanation": "A Directive (AP 2) instructs teams to perform audits on specific topics such as procurement or IT, based on themes identified in the overall annual plan."}, {"id": 43, "gradeLevel": "GL 12-14", "question": "The primary objective of auditing a Business Continuity Plan (BCP) or contingency plan is to:", "options": ["Guarantee that no hardware failure will ever occur in the MDA.", "Assess the entity's ability to recover and continue critical business functions after a disruption.", "Reduce the annual IT budget by eliminating redundant servers.", "Replace the need for an internal audit unit in the data centre."], "correctAnswer": "B", "explanation": "BCP audit evaluates the resilience of the system and the effectiveness of measures to ensure continuity during disasters [3, 43; 2, 490]."}, {"id": 44, "gradeLevel": "GL 12-14", "question": "Under IPSAS 39 (Employee Benefits), which actuarial valuation method is required for an entity to determine the present value of its defined benefit obligations?", "options": ["The Projected Unit Credit Method", "The Last-In, First-Out (LIFO) Method", "The Historical Cost Basis Method", "The Weighted Average Cost Method"], "correctAnswer": "A", "explanation": "The Projected Unit Credit (PUC) method is the prescribed actuarial technique for measuring defined benefit liabilities and service costs."}, {"id": 45, "gradeLevel": "GL 12-14", "question": "In the Detailed Planning and Fieldwork (DPF) phase of a public sector audit, Working Paper DPF 6.1 is specifically designed for:", "options": ["Physical verification of inventory in transit.", "Analytical review for salaries and wages.", "Recording the legal framework of a statutory corporation.", "Documenting responses to the internal control questionnaire for IT."], "correctAnswer": "B", "explanation": "DPF 6.1 is an administrative working paper dedicated to documenting the analytical review of payroll costs."}, {"id": 46, "gradeLevel": "GL 12-14", "question": "According to the Public Sector Accounting and Finance text, which of the following is an authorised means of the disposal of public assets in Nigeria?", "options": ["Direct gift to a relative of the Accounting Officer.", "Licenses and tenancies.", "Disposal through unregulated private negotiation.", "Burning unserviceable documents without a Board of Survey."], "correctAnswer": "B", "explanation": "Authorised methods include sale, rental, lease, hire purchase, licenses, tenancies, franchise, and auction."}, {"id": 47, "gradeLevel": "GL 12-14", "question": "Sampling risk is defined as the risk that:", "options": ["The auditor uses an inappropriate audit software to select items.", "The auditor's conclusion based on a sample may be different from the conclusion if the entire population were tested.", "Management provides fake documents to the audit team.", "The auditor fails to understand the industry in which the auditee operates."], "correctAnswer": "B", "explanation": "Sampling risk arises from the possibility that the sample is not representative of the entire population."}, {"id": 48, "gradeLevel": "GL 12-14", "question": "In the context of audit and assurance, \"Public Interest\" is best described as:", "options": ["Acting in a way that serves the collective well-being of the community and stakeholders.", "Protecting the private reputation of the MDA’s Chief Executive at all costs.", "Ensuring the auditor maximizes the profit of the audit firm.", "Following only the specific instructions of the Minister of Finance."], "correctAnswer": "A", "explanation": "Professional accountants have a responsibility to act in the public interest, which transcends the needs of an individual client or employer."}, {"id": 49, "gradeLevel": "GL 12-14", "question": "Under the Companies and Allied Matters Act (CAMA) and ICAN text, the statutory Audit Committee of a public company should be comprised of:", "options": ["An equal number of directors and external auditors.", "Only executive directors of the company.", "Directors and shareholder representatives with shareholders forming the majority.", "External shareholders only, with a maximum of three members."], "correctAnswer": "C", "explanation": "CAMA requires the committee to consist of an equal number of directors and shareholders (up to 6 total), but in practice and governance codes, shareholder representatives are often emphasized for independence."}, {"id": 50, "gradeLevel": "GL 12-14", "question": "Under IPSAS 2 (Cash Flow Statements), cash receipts from royalties, fees, and commissions are classified as cash flows from:", "options": ["Investing activities", "Operating activities", "Financing activities", "Capital supplementation"], "correctAnswer": "B", "explanation": "Operating activities are the principal revenue-producing activities of the entity; royalties and fees fall into this category for public sector entities."}], "GL 15-16": [{"id": 1, "gradeLevel": "GL 15-16", "question": "Under the proposed Federal Audit Service Act, which body is intended to take over the responsibility for the recruitment, promotion, and discipline of staff of the OAuGF from the Federal Civil Service Commission?", "options": ["The National Assembly Service Commission", "The Audit Oversight Board of Nigeria", "The Federal Audit Service Commission", "The Supreme Audit Institution Regulatory Council"], "correctAnswer": "C", "explanation": "The Audit Bill seeks to establish the Federal Audit Service Commission to handle HR matters, providing the OAuGF with greater administrative autonomy."}, {"id": 2, "gradeLevel": "GL 15-16", "question": "According to ISA 701, which of the following is a mandatory requirement for an auditor when determining Key Audit Matters (KAM) for a listed entity in Nigeria?", "options": ["Including matters that resulted in a modified opinion in the KAM section", "Selecting matters that required significant auditor attention during the audit", "Disclosing all risks identified during the planning stage as KAMs", "Obtaining written permission from the Financial Reporting Council before publication"], "correctAnswer": "B", "explanation": "KAMs are selected from matters communicated with those charged with governance and represent those that required significant auditor attention."}, {"id": 3, "gradeLevel": "GL 15-16", "question": "The SAI Performance Report evaluates the OAuGF using six domains. Which Domain specifically assesses \"Internal Governance and Ethics\"?", "options": ["Domain A", "Domain B", "Domain C", "Domain D"], "correctAnswer": "B", "explanation": "The SAI-PMF framework categorizes indicators into domains, where Domain B focuses on internal governance and ethical frameworks."}, {"id": 4, "gradeLevel": "GL 15-16", "question": "Under ISA 600, if a group engagement partner decides to rely on a component auditor’s work, who retains the ultimate responsibility for the group audit opinion?", "options": ["The component auditor for their specific portion", "The group engagement partner and component auditor jointly", "The Financial Reporting Council of Nigeria", "The group engagement partner solely"], "correctAnswer": "D", "explanation": "The group engagement partner is solely responsible for the group audit opinion and cannot shift responsibility to component auditors."}, {"id": 5, "gradeLevel": "GL 15-16", "question": "According to the OAuGF Regularity Audit Guide, which mandatory working paper is used to document the Team Agreement during the pre-engagement phase?", "options": ["Working Paper PE 4", "Working Paper PE 6", "Working Paper PE 5", "Working Paper PE 2"], "correctAnswer": "C", "explanation": "PE 5 (Team Agreement) is the mandatory document for ensuring all team members understand their roles and responsibilities."}, {"id": 6, "gradeLevel": "GL 15-16", "question": "In the context of the Mexican Declaration on SAI Independence, what is a critical weakness identified in the OAuGF’s current legal framework?", "options": ["The Auditor-General lacks the power to audit the National Assembly.", "The AuGF does not have a fixed, sufficiently long term of office.", "The AuGF is not permitted to use International Standards on Auditing.", "The AuGF is appointed by the Minister of Finance."], "correctAnswer": "B", "explanation": "The SAI Performance Report notes that there is no sufficiently long fixed term for the AuGF beyond the standard civil service retirement age (60 years or 35 years service)."}, {"id": 7, "gradeLevel": "GL 15-16", "question": "Pursuant to Financial Regulation 107, which officer is statutorily responsible for formulating the accounting policy of the Federal Government of Nigeria?", "options": ["The Auditor-General for the Federation", "The Minister of Budget and Economic Planning", "The Accountant-General of the Federation", "The Governor of the Central Bank of Nigeria"], "correctAnswer": "C", "explanation": "The Accountant-General of the Federation is mandated to formulate accounting policies and supervise MDA accounts."}, {"id": 8, "gradeLevel": "GL 15-16", "question": "Under ISQC 1 (or ISA 220), what is the primary purpose of a \"Cold Review\" (Monitoring)?", "options": ["To evaluate significant judgements before the audit report is signed", "To ensure the audit fee was calculated correctly", "To inspect completed audit files to ensure the firm's quality control system is effective", "To prevent the \"tipping off\" of suspects in a fraud investigation"], "correctAnswer": "C", "explanation": "A cold review (monitoring) is performed on a cyclical basis on completed engagements to ensure the system of quality control is operating effectively."}, {"id": 9, "gradeLevel": "GL 15-16", "question": "In a Value-for-Money (VFM) audit, if an auditor evaluates whether the \"intended impacts\" of a government social program were achieved, they are testing for:", "options": ["Economy", "Efficiency", "Regularity", "Effectiveness"], "correctAnswer": "D", "explanation": "Effectiveness measures the extent to which an entity has achieved its desired objectives or outcomes."}, {"id": 10, "gradeLevel": "GL 15-16", "question": "According to the ICAN Code of Ethics, if an audit firm’s total fees from a Public Interest Entity (PIE) client exceed what percentage of the firm's total income for two consecutive years, a self-interest threat is presumed?", "options": ["15%", "10%", "20%", "25%"], "correctAnswer": "D", "explanation": "While the IFAC code sets this at 15%, the ICAN Code of Ethics adopts a higher threshold of 25% for Nigerian practitioners."}, {"id": 11, "gradeLevel": "GL 15-16", "question": "Under ISA 560, what is the auditor’s responsibility regarding \"Facts discovered after the financial statements have been issued\"?", "options": ["No responsibility, as the audit engagement has ended.", "The auditor should inform the media of the discrepancy.", "Discuss the matter with management and determine if an amendment is necessary.", "Issue an adverse opinion on the subsequent year's financial statements."], "correctAnswer": "C", "explanation": "The auditor must discuss with management and determine if the statements need revision to prevent users from relying on misleading information."}, {"id": 12, "gradeLevel": "GL 15-16", "question": "The Fiscal Responsibility Act 2007 requires the Federal Government to publish its audited accounts in the mass media within how many months after the financial year-end?", "options": ["Three months", "Six months", "Seven months", "Nine months"], "correctAnswer": "C", "explanation": "Section 49(2) of the Act specifically mandates the consolidation and publication of audited accounts in the mass media not later than 7 months following the end of the year."}, {"id": 13, "gradeLevel": "GL 15-16", "question": "Which section of the 1999 Constitution (as amended) prevents the Auditor-General from auditing the accounts of statutory corporations directly, requiring him instead to provide a list of qualified auditors?", "options": ["Section 85(2)", "Section 85(3)", "Section 85(4)", "Section 85(6)"], "correctAnswer": "B", "explanation": "Section 85(3) restricts the AuGF from direct audit of parastatals but requires him to provide a list of auditors and guidelines on fees."}, {"id": 14, "gradeLevel": "GL 15-16", "question": "In a Forensic Audit, which ethical principle is most threatened when a practitioner acts as an expert witness for a client in a court of law?", "options": ["Professional Behaviour", "Confidentiality", "Integrity", "Objectivity (Advocacy Threat)"], "correctAnswer": "D", "explanation": "Acting as an expert witness creates a significant advocacy threat, as the auditor may appear to promote the client's position."}, {"id": 15, "gradeLevel": "GL 15-16", "question": "According to the Regularity Audit Guide, during the \"Detailed Planning and Fieldwork\" (DPF) stage, which working paper is dedicated to the analytical review for salaries and wages?", "options": ["DPF 10", "DPF 6.1", "DPF 7.2", "DPF 4"], "correctAnswer": "B", "explanation": "DPF 6.1 is the specific administrative working paper for the analytical review of payroll costs."}, {"id": 16, "gradeLevel": "GL 15-16", "question": "Under IPSAS 33, first-time adopters are granted a transition relief period for the recognition and measurement of certain assets. What is the duration of this relief?", "options": ["1 year", "2 years", "3 years", "5 years"], "correctAnswer": "C", "explanation": "IPSAS 33 allows a three-year relief period for public sector entities to develop reliable models for assets and liabilities."}, {"id": 17, "gradeLevel": "GL 15-16", "question": "In the event of a Conflict of Interest between two competing audit clients, what is the \"test\" used under the ICAN Code to determine if an engagement can continue?", "options": ["Whether the audit fee is high enough to justify the risk", "Whether a \"reasonable and informed third party\" would consider the conflict likely to affect judgement", "Whether both clients are listed on the Nigerian Exchange (NGX)", "Whether the engagement partner has more than 10 years of experience"], "correctAnswer": "B", "explanation": "The reasonable and informed third party test is the standard for evaluating threats to objectivity and independence."}, {"id": 18, "gradeLevel": "GL 15-16", "question": "According to the Audit Bill feature, what is the primary challenge created by the \"non-submission of stand-alone financial statements\" by MDAs?", "options": ["It prevents the AGF from paying salaries on time.", "It hinders the AuGF’s ability to prepare the Annual Audit Report to the National Assembly.", "It causes a conflict between the Senate and the House of Representatives.", "It makes the IPSAS 33 transition period indefinite."], "correctAnswer": "B", "explanation": "Failure to submit stand-alone accounts affects the timely preparation of the OAuGF Annual Audit Report and limits its capacity to influence decisions."}, {"id": 19, "gradeLevel": "GL 15-16", "question": "When an auditor uses Digital Forensics in an investigation, which concept ensures that evidence is not tampered with from the point of collection to the courtroom?", "options": ["Data Encryption Standard", "Audit Trail Reliability", "Chain of Custody", "Hashing Algorithm Integrity"], "correctAnswer": "C", "explanation": "Chain of custody is the process that facilitates the preservation of evidence and ensures it remains admissible in legal proceedings."}, {"id": 20, "gradeLevel": "GL 15-16", "question": "Which component of Internal Control (ISA 315) involves the \"process that assesses the quality of internal control performance over time\"?", "options": ["Control Environment", "Control Activities", "Information System", "Monitoring of Controls"], "correctAnswer": "D", "explanation": "Monitoring of controls is the component that assesses the effectiveness of the system and identifies needed improvements."}, {"id": 21, "gradeLevel": "GL 15-16", "question": "Pursuant to Financial Regulation 1801, who is responsible for convening the Annual Board(s) of Survey to examine cash and bank balances at the end of the financial year?", "options": ["The Auditor-General for the Federation", "The Minister of Finance", "The Director, Treasury Inspectorate Department (OAGF)", "The Accountant-General of the Federation"], "correctAnswer": "C", "explanation": "The Director, Treasury Inspectorate Department in the Office of the Accountant-General is responsible for convening these boards."}, {"id": 22, "gradeLevel": "GL 15-16", "question": "According to the SAI Performance Report, what score did the OAuGF receive for \"Mandate of the SAI\" (SAI-2) due to its unrestricted access to records?", "options": ["Score 1", "Score 2", "Score 3", "Score 4"], "correctAnswer": "D", "explanation": "The OAuGF received a Score 4 (the highest level) for its mandate, as the Constitution and Financial Regulations grant unrestricted right of access."}, {"id": 23, "gradeLevel": "GL 15-16", "question": "Under ISA 250, if an auditor suspects Non-Compliance with Laws and Regulations (NOCLAR) that is intentional and material, when should they communicate this to those charged with governance?", "options": ["Only at the end of the audit fieldwork", "After receiving legal advice from the Attorney General", "As soon as practicable", "In the subsequent year's audit planning memorandum"], "correctAnswer": "C", "explanation": "Intentional and material non-compliance must be communicated as soon as practicable to ensure timely action."}, {"id": 24, "gradeLevel": "GL 15-16", "question": "In Group Audits (ISA 600), what is a \"Significant Component\"?", "options": ["A component that has more than 50 employees", "A component of individual financial significance to the group or with significant risks", "Any component located outside of Nigeria", "A component that pays a higher audit fee than the parent company"], "correctAnswer": "B", "explanation": "Significance is determined based on financial importance to the group or the presence of significant risks of material misstatement."}, {"id": 25, "gradeLevel": "GL 15-16", "question": "According to IPSAS 1, which of the following is NOT a mandatory component of a complete set of Accrual Basis financial statements?", "options": ["Statement of Financial Position", "Statement of Financial Performance", "Statement of Comparison of Budget and Actual Amounts", "Statement of Estimated Future Tax Revenue"], "correctAnswer": "D", "explanation": "A complete set includes position, performance, cash flows, net assets/equity, budget comparison, and notes. Future tax revenue estimates are not a primary statement."}, {"id": 26, "gradeLevel": "GL 15-16", "question": "Under ISA 315 (Revised), when an auditor identifies risks of material misstatement that have a \"pervasive\" effect on the financial statements and potentially affect many assertions, these are categorized as:", "options": ["Specific Risks", "Risks at the Financial Statement Level", "Significant Risks", "Risks at the Assertion Level"], "correctAnswer": "B", "explanation": "Risks at the financial statement level refer to those that relate pervasively to the financial statements as a whole and potentially affect many assertions, as opposed to risks that are identifiable with specific transactions or account balances [3, 62; 9, 62]."}, {"id": 27, "gradeLevel": "GL 15-16", "question": "Pursuant to Section 85(4) of the 1999 Constitution and Financial Regulation 109, the Auditor-General for the Federation is empowered to conduct \"periodic checks\" on government statutory corporations. Which of the following best describes the scope of these checks?", "options": ["Directly auditing the annual financial statements of the corporation.", "Reviewing the work of external auditors and examining specific areas of public interest.", "Appointing the Board of Directors for the corporation.", "Preparing the corporation's internal budget for the next financial year."], "correctAnswer": "B", "explanation": "The Constitution prevents the AuGF from auditing parastatals directly (they have external auditors) but grants him the power to conduct periodic checks to ensure regularity and compliance with government policies [10, 285; 8, 175]."}, {"id": 28, "gradeLevel": "GL 15-16", "question": "The Mexico Declaration on SAI Independence emphasizes that Supreme Audit Institutions (SAIs) should have \"financial and administrative autonomy.\" In the Nigerian context, which situation currently challenges this principle according to the SAI Performance Report?", "options": ["The AuGF is a member of the Federal Executive Council.", "The Budget Office of the Federation determines the \"budget envelope\" of the OAuGF.", "The National Assembly approves the AuGF’s audit plan.", "The Accountant-General prepares the OAuGF’s internal payroll."], "correctAnswer": "B", "explanation": "The SAI report notes that the OAuGF lacks financial autonomy because its budget is determined by the executive arm (Budget Office) through a \"budget envelope\" rather than being directly negotiated with the Legislature [8, 34; 10, 390]."}, {"id": 29, "gradeLevel": "GL 15-16", "question": "Under ISQC 1 (or ISA 220), for an Engagement Quality Control Review (EQCR) to be effective, the reviewer must be:", "options": ["The most junior member of the audit team to ensure a fresh perspective.", "An individual with sufficient and appropriate experience and authority who is not part of the engagement team.", "A representative from the client’s internal audit department.", "The same partner who signed the audit report in the previous three years."], "correctAnswer": "B", "explanation": "To maintain objectivity, the EQCR (often called a \"Hot Review\") must be performed by a qualified professional who is not involved in the day-to-day conduct of the audit [2, 103; 3, 41]."}, {"id": 30, "gradeLevel": "GL 15-16", "question": "According to the Fiscal Responsibility Act 2007, the Medium-Term Expenditure Framework (MTEF) must include a \"Consolidated Debt Statement.\" This statement is required to describe:", "options": ["The personal debts of all political office holders.", "The fiscal significance of the debt liability and measures to reduce it.", "A list of all contractors owed by the Ministry of Works.", "The interest rates of private commercial banks in Nigeria."], "correctAnswer": "B", "explanation": "Section 12 of the FRA 2007 requires the MTEF to contain a consolidated debt statement describing the significance of the national debt and the strategy for its reduction [6, 27; 10, 400]."}, {"id": 31, "gradeLevel": "GL 15-16", "question": "Under the Public Procurement Act 2007, in which specific circumstance is a procuring entity allowed to engage in \"Two-Stage Tendering\"?", "options": ["When there are more than 50 qualified bidders for a contract.", "When the contract value is less than N1.0 million.", "When it is not feasible to formulate detailed specifications for complex goods or works.", "When the President issues a verbal directive to bypass open competitive bidding."], "correctAnswer": "C", "explanation": "Two-stage tendering is used for complex projects where the entity needs to discuss technical requirements with bidders in the first stage before seeking final priced tenders in the second stage [10, 482; 7, 75]."}, {"id": 32, "gradeLevel": "GL 15-16", "question": "In the OAuGF Regularity Audit Guide, the Management Representation Letter (Working Paper AS 2) is obtained during the finalisation stage. What is its primary audit purpose?", "options": ["To serve as a substitute for all substantive audit procedures.", "To allow management to dictate the final audit opinion.", "To confirm management's responsibilities and support other audit evidence.", "To provide a legal indemnity to the auditor against all future lawsuits."], "correctAnswer": "C", "explanation": "Written representations are a necessary part of audit evidence but cannot replace other procedures; they confirm that management has fulfilled its responsibilities for the financial statements [9, 155; 3, 62]."}, {"id": 33, "gradeLevel": "GL 15-16", "question": "A fundamental difference between a Fraud Investigation and a Forensic Audit is that a Forensic Audit:", "options": ["Never involves the use of digital evidence.", "Is specifically designed to produce evidence that is admissible in a court of law.", "Is always conducted by the Internal Audit unit of an MDA.", "Does not require the application of professional ethics."], "correctAnswer": "B", "explanation": "Forensic auditing is the application of auditing skills to situations that have legal consequences, focusing on the \"chain of custody\" and legal admissibility of evidence [2, 5; 3, 41]."}, {"id": 34, "gradeLevel": "GL 15-16", "question": "Under IPSAS 39 (Employee Benefits), which replaced IPSAS 25, how should an entity recognize \"re-measurements\" (such as actuarial gains and losses) of a defined benefit plan?", "options": ["As a deferred asset in the Statement of Financial Position.", "Directly in Net Assets/Equity (and never reclassified to surplus/deficit).", "As an operating expense in the Statement of Financial Performance.", "By ignoring them until the plan is fully liquidated."], "correctAnswer": "B", "explanation": "IPSAS 39 requires re-measurements to be recognized in Net Assets/Equity, ensuring that the Statement of Financial Performance is not distorted by volatile actuarial changes [10, 515; 4, 240]."}, {"id": 35, "gradeLevel": "GL 15-16", "question": "Pursuant to Financial Regulation 2516, the \"Losses Committee\" is a standing committee responsible for considering losses of cash and stores. Who is the statutorily designated Chairman of this committee?", "options": ["The Accountant-General of the Federation.", "A representative of the Auditor-General (not below GL 16).", "The Minister of Finance.", "The Director-General of the Budget Office."], "correctAnswer": "B", "explanation": "FR 2517 stipulates that the Losses Committee is chaired by a representative of the AuGF not below salary grade level 16 [7, 186; 10, 664]."}, {"id": 36, "gradeLevel": "GL 15-16", "question": "According to ISA 570 (Revised), if the auditor concludes that the use of the going concern basis is appropriate but a \"material uncertainty\" exists, what is the required reporting action if the uncertainty is adequately disclosed?", "options": ["Issue an adverse opinion.", "Issue a disclaimer of opinion.", "Express an unmodified opinion and include a \"Material Uncertainty Related to Going Concern\" section.", "Include an \"Emphasis of Matter\" paragraph."], "correctAnswer": "C", "explanation": "The revised standard requires a separate section with a specific heading for material uncertainties related to going concern, rather than using an Emphasis of Matter paragraph [3, 62; 2, 283]."}, {"id": 37, "gradeLevel": "GL 15-16", "question": "The Nigeria Extractive Industries Transparency Initiative (NEITI) Act 2007 requires all extractive industry companies to provide the government with:", "options": ["Their secret technical formulas for oil extraction.", "Accurate accounts of all money paid to and received by the government.", "A list of all their foreign shareholders and their bank balances.", "Free fuel for all audit officers on grade level 15 and above."], "correctAnswer": "B", "explanation": "NEITI's primary mandate is the \"reconciliation\" of payments made by companies with receipts acknowledged by the government to ensure transparency [10, 433; 8, 175]."}, {"id": 38, "gradeLevel": "GL 15-16", "question": "The SAI-PMF framework used to assess the OAuGF categorizes performance into domains. Which domain is responsible for assessing \"Financial Management, Assets, and Support Services\"?", "options": ["Domain A", "Domain B", "Domain C", "Domain D"], "correctAnswer": "D", "explanation": "Domain D focuses on the SAI's internal management, including financial resources and infrastructure [8, 97; 10, 390]."}, {"id": 39, "gradeLevel": "GL 15-16", "question": "ISA 540 (Revised) requires auditors to evaluate \"Estimation Uncertainty\" when auditing accounting estimates. Which of the following indicates a higher risk of material misstatement?", "options": ["The use of a standard, widely accepted valuation model.", "The estimate is based on observable market data.", "The estimate is highly sensitive to management’s judgement or unobservable inputs.", "The estimate relates to a routine, non-complex transaction."], "correctAnswer": "C", "explanation": "Higher uncertainty arises when estimates require complex judgements or use data that is not readily verifiable (unobservable inputs) [2, 240; 3, 62]."}, {"id": 40, "gradeLevel": "GL 15-16", "question": "Under the ICAN Code of Ethics, if an audit firm provides \"non-assurance services\" (like tax or consulting) to an audit client that is a Public Interest Entity (PIE), which of the following is strictly prohibited?", "options": ["Assuming a management responsibility.", "Providing any tax compliance service.", "Attending the client's Annual General Meeting.", "Charging a fee that is higher than the audit fee."], "correctAnswer": "A", "explanation": "Professional accountants are strictly forbidden from taking management decisions for their audit clients, as this creates an insurmountable self-review threat [10, 58; 3, 41]."}, {"id": 41, "gradeLevel": "GL 15-16", "question": "The proposed Federal Audit Service Bill introduces a significant new power for the Auditor-General to address financial irregularities directly. This power is the:", "options": ["Power to appoint the Accountant-General.", "Power to \"surcharge\" persons responsible for the loss of public funds.", "Power to dissolve the National Assembly.", "Power to print the national currency."], "correctAnswer": "B", "explanation": "A key feature of the Audit Bill is the \"Power to Surcharge,\" allowing the AuGF to hold individuals pecuniarily liable for losses discovered during audits [4, 1; 8, 175]."}, {"id": 42, "gradeLevel": "GL 15-16", "question": "Pursuant to Financial Regulation 1603, before a Ministry or Department can be granted \"Self-Accounting Status,\" which of the following is a mandatory condition?", "options": ["It must have at least 5,000 employees.", "The Accountant-in-charge must be \"Treasury Trained\" and approved by the AGF.", "It must be located within the Three-Arms Zone of Abuja.", "The Minister must be a Chartered Accountant."], "correctAnswer": "B", "explanation": "Self-accounting status requires a properly trained head of accounts and the installation of a proper system of accounts approved by the Accountant-General [7, 76; 10, 624]."}, {"id": 43, "gradeLevel": "GL 15-16", "question": "Under ISA 610 (Revised), when an external auditor uses \"direct assistance\" from internal auditors, the external auditor must:", "options": ["Let the internal auditor sign the final audit report.", "Direct, supervise, and review the work performed by the internal auditors.", "Assign the internal auditors to areas involving significant judgement.", "Use them only if they are not members of the professional body ICAN."], "correctAnswer": "B", "explanation": "The external auditor retains sole responsibility and must provide proper oversight of any internal auditors providing direct assistance [3, 62; 2, 103]."}, {"id": 44, "gradeLevel": "GL 15-16", "question": "According to IPSAS 2 (Cash Flow Statements), how should cash flows arising from \"taxes on income\" be classified, unless they can be specifically identified with financing or investing activities?", "options": ["Operating Activities", "Investing Activities", "Financing Activities", "Non-cash Transactions"], "correctAnswer": "A", "explanation": "Income taxes (or their public sector equivalent) are generally classified as operating cash flows as they relate to the entity's primary activities [10, 641; 4, 240]."}, {"id": 45, "gradeLevel": "GL 15-16", "question": "The Fiscal Responsibility Act 2007 mandates that the Annual Budget be accompanied by a \"Fiscal Risk Appendix.\" This document is designed to:", "options": ["List the names of all citizens who have not paid their taxes.", "Provide a guarantee that the government will never run a deficit.", "Evaluate risks to the budget and specify measures to offset them.", "Reveal the secret security codes for the Treasury Single Account."], "correctAnswer": "C", "explanation": "Section 19(f) of the FRA 2007 requires this appendix to evaluate fiscal risks (like oil price volatility) and propose mitigation strategies [6, 37; 10, 403]."}, {"id": 46, "gradeLevel": "GL 15-16", "question": "In the Detailed Planning and Fieldwork phase of a regularity audit, which OAuGF working paper is used to document the \"Audit Summary and Reporting\" disclosure checklist?", "options": ["AS 1", "AS 2", "AS 1", "R 1"], "correctAnswer": "C", "explanation": "AS 1 (Disclosure Checklist) is the mandatory summary working paper for final reporting checks in the Regularity Audit Guide."}, {"id": 47, "gradeLevel": "GL 15-16", "question": "According to Section 85(5) of the 1999 Constitution, the Auditor-General for the Federation must submit his reports to each House of the National Assembly within how many days of receipt of the Accountant-General's financial statements?", "options": ["30 days", "90 days", "60 days", "120 days"], "correctAnswer": "B", "explanation": "The Constitution allows the AuGF a maximum of 90 days to audit and submit the report once the financial statements are received [10, 285; 8, 175]."}, {"id": 48, "gradeLevel": "GL 15-16", "question": "Under ISA 330, the auditor's assessment of risks at the assertion level provides a basis for considering the appropriate audit approach. If the auditor plans to rely on the \"operating effectiveness of controls,\" they must:", "options": ["Perform only substantive analytical procedures.", "Perform \"Tests of Controls\" to obtain evidence about their effectiveness.", "Increase the level of detection risk to the maximum.", "Skip the final reporting stage."], "correctAnswer": "B", "explanation": "Reliance on controls requires the auditor to specifically test whether those controls operated effectively during the period under review [3, 62; 9, 62]."}, {"id": 49, "gradeLevel": "GL 15-16", "question": "Pursuant to Financial Regulation 2535, if criminal proceedings are pending in connection with a loss of public funds, the Board of Enquiry:", "options": ["Must be disbanded immediately to avoid interfering with the court.", "Must not defer its sitting and should direct enquiries toward discovering system weaknesses.", "Should wait for the court's final judgement before starting its investigation.", "Is only allowed to meet in the presence of a High Court Judge."], "correctAnswer": "B", "explanation": "Administrative investigation of system failures is prioritized and should not be delayed by pending criminal trials [7, 196; 10, 667]."}, {"id": 50, "gradeLevel": "GL 15-16", "question": "IPSAS 24 requires public sector entities to present a comparison of budget and actual amounts. If the budget and financial statements are prepared on a different basis (e.g., Cash Budget vs. Accrual FS), the entity must:", "options": ["Prepare a second set of financial statements on the cash basis.", "Provide a reconciliation between the actual amounts on a budgetary basis and the financial statements.", "Change its accounting policy to match the budget basis immediately.", "Only report the budget figures in the notes without comparison."], "correctAnswer": "B", "explanation": "IPSAS 24 requires a reconciliation to explain differences in basis, timing, or entity coverage between the budget and the financial statements."}]};
+  </script>
+  <script>
+    window.APP_CONFIG = {
+  "mode": "premium",
+  "storageKey": "procurement_mock_premium_v1",
+  "platformHeader": "Emerald Digital Academy Premium CBT",
+  "courseTitle": "Audit Officers Mock Examination",
+  "createdBy": "Jacinta Njideka Ewuzie",
+  "poweredBy": "Powered by Emerald Digital Academy in partnership with Team Catalyst",
+  "candidateMinutes": 25,
+  "reviewMinutes": 25,
+  "sessionPassword": "AUD-PX",
+  "examStartTime": "2026-06-15T20:30:00+01:00",
+  "hardCutoff": "2026-06-15T21:20:00+01:00"
+};
+  </script>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <span class="badge" id="modeBadge"></span>
+      <h1 id="appTitle"></h1>
+      <p id="courseTitle"></p>
+      <div class="credit">Created by: <span id="createdBy"></span></div>
+      <div class="credit small" id="poweredBy"></div>
+    </section>
+
+    <section id="landing" class="card" style="margin-top:16px">
+      <div class="statusRow">
+        <span class="badge" id="sessionMode"></span>
+        <span class="badge">Candidate Timer: <strong>&nbsp;<span id="candidateMinutes"></span> minutes</strong></span>
+        <span class="badge">Review Window: <strong>&nbsp;<span id="reviewMinutes"></span> minutes</strong></span>
+      </div>
+      <div class="notice" style="margin-top:16px">
+        <strong>Exam dashboard rules:</strong> timer is sticky, questions randomize within the chosen grade level, options randomize while answer mapping stays correct, and answers auto-save on this device/browser.
+      </div>
+      <div class="notice" style="margin-top:14px" id="windowInfo"></div>
+      <div class="notice" style="margin-top:14px" id="attemptInfo"></div>
+      <div class="authGrid" style="margin-top:18px">
+        <div class="field">
+          <label for="candidateName">Candidate full name</label>
+          <input id="candidateName" type="text" placeholder="Enter full name" />
+        </div>
+        <div class="field">
+          <label for="sessionPassword">Session password</label>
+          <input id="sessionPassword" type="password" placeholder="Enter session password" />
+        </div>
+        <div class="field">
+          <label for="gradeLevel">Select grade level</label>
+          <select id="gradeLevel">
+            <option value="">Choose grade level</option>
+            <option value="GL 7-10">GL 7–10</option>
+            <option value="GL 12-14">GL 12–14</option>
+            <option value="GL 15-16">GL 15–16</option>
+          </select>
+        </div>
+        <div class="field" style="align-self:end">
+          <button class="primaryBtn" id="startBtn">Start Test</button>
+        </div>
+      </div>
+      <div id="landingMessage"></div>
+    </section>
+
+    <section id="examView" class="hidden">
+      <div class="dashboard">
+        <div class="metric"><span class="label">Candidate Name</span><div class="value" id="candidateMetric"></div></div>
+        <div class="metric"><span class="label">Selected Grade Level</span><div class="value" id="gradeMetric"></div></div>
+        <div class="metric"><span class="label">Question Progress</span><div class="value" id="progressMetric"></div></div>
+        <div class="metric timerBox"><span class="label">Countdown Timer</span><div class="value" id="timer">25:00</div></div>
+        <button class="finishBtn" id="finishBtn">Finish Exam</button>
+      </div>
+
+      <div class="grid layout">
+        <section class="card questionCard">
+          <p class="questionPrompt" id="questionPrompt"></p>
+          <div class="optionList" id="optionList"></div>
+          <div class="navRow">
+            <button class="navBtn" id="prevBtn">Previous</button>
+            <button class="navBtn" id="nextBtn">Next</button>
+          </div>
+        </section>
+
+        <aside class="card palette">
+          <h3 style="margin-top:0">Question Palette</h3>
+          <div class="paletteGrid" id="paletteGrid"></div>
+          <div class="legend">
+            <div class="legendItem"><span class="dot"></span> Not Visited</div>
+            <div class="legendItem"><span class="dot visited"></span> Visited</div>
+            <div class="legendItem"><span class="dot answered"></span> Answered</div>
+            <div class="legendItem"><span class="dot current"></span> Current</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="resultView" class="card hidden" style="margin-top:16px">
+      <div class="statusRow">
+        <span class="badge">Candidate: <strong>&nbsp;<span id="resultName"></span></strong></span>
+        <span class="badge">Grade Level: <strong>&nbsp;<span id="resultGrade"></span></strong></span>
+        <span class="badge">Raw Score: <strong>&nbsp;<span id="resultScore"></span></strong></span>
+        <span class="badge">Performance: <strong>&nbsp;<span id="resultClass"></span></strong></span>
+      </div>
+      <div class="notice" style="margin-top:16px">
+        <strong id="resultTrigger"></strong>
+        <div class="small" id="reviewMeta" style="margin-top:8px"></div>
+        <div id="reviewCountdownWrap" class="small hidden" style="margin-top:8px">
+          Review time left: <strong><span id="reviewCountdown"></span></strong>
+        </div>
+      </div>
+      <div class="resultGrid" style="margin-top:18px">
+        <div class="resultMetric"><h3>Percentage</h3><p id="resultPercent"></p></div>
+        <div class="resultMetric"><h3>Correct</h3><p id="metricCorrect"></p></div>
+        <div class="resultMetric"><h3>Wrong</h3><p id="metricWrong"></p></div>
+        <div class="resultMetric"><h3>Unanswered</h3><p id="metricUnanswered"></p></div>
+        <div class="resultMetric"><h3>Submitted</h3><p id="metricSubmitted" style="font-size:1rem"></p></div>
+      </div>
+      <button class="primaryBtn hidden" id="restartPreview" style="margin-top:18px">Restart Preview</button>
+      <div id="reviewList" style="margin-top:18px"></div>
+    </section>
+
+    <section id="lockView" class="card lockView hidden" style="margin-top:16px">
+      <h2 id="lockTitle"></h2>
+      <p id="lockMessage" class="small"></p>
+    </section>
+
+    <div id="submitModal" class="modalBackdrop hidden">
+      <div class="modal">
+        <h3>Confirm Submission</h3>
+        <p class="small">Review this summary before final submission.</p>
+        <div class="kv"><span>Total Questions</span><strong id="summaryTotal"></strong></div>
+        <div class="kv"><span>Answered Questions</span><strong id="summaryAnswered"></strong></div>
+        <div class="kv"><span>Unanswered Questions</span><strong id="summaryUnanswered"></strong></div>
+        <div class="kv"><span>Time Remaining</span><strong id="summaryTime"></strong></div>
+        <div class="modalActions">
+          <button class="ghostBtn" id="closeModalBtn">Return to Exam</button>
+          <button class="dangerBtn" id="confirmSubmitBtn">Submit Examination</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="footerNote">Emerald Digital Academy in partnership with Team Catalyst.</p>
+  </main>
+  <script>
+const APP = {
+  config: window.APP_CONFIG,
+  mode: window.APP_CONFIG.mode,
+  bank: window.QUESTION_BANK,
+  key: `eda_${window.APP_CONFIG.storageKey}`,
+  state: null,
+  timerId: null,
+  reviewTimerId: null,
+};
+
+const $ = (id) => document.getElementById(id);
+const nowMs = () => Date.now();
+const addMinutes = (ms, minutes) => ms + minutes * 60 * 1000;
+const shuffle = (items) => {
+  const arr = items.map(item => ({...item}));
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+};
+const formatTime = (ms) => {
+  const safe = Math.max(0, ms);
+  const total = Math.floor(safe / 1000);
+  const minutes = String(Math.floor(total / 60)).padStart(2, "0");
+  const seconds = String(total % 60).padStart(2, "0");
+  return `${minutes}:${seconds}`;
+};
+const formatDateTime = (ms) => {
+  if (!ms) return "—";
+  return new Date(ms).toLocaleString();
+};
+const percent = (n, total) => total ? Math.round((n / total) * 100) : 0;
+const classify = (scorePct) => {
+  if (scorePct >= 80) return "Excellent";
+  if (scorePct >= 70) return "Very Good";
+  if (scorePct >= 60) return "Good";
+  if (scorePct >= 50) return "Fair";
+  return "Needs Improvement";
+};
+
+function saveState() {
+  localStorage.setItem(APP.key, JSON.stringify(APP.state));
+}
+
+function loadState() {
+  const raw = localStorage.getItem(APP.key);
+  if (!raw) return null;
+  try { return JSON.parse(raw); } catch { return null; }
+}
+
+function getQuestionBank(gradeLevel) {
+  return APP.bank[gradeLevel] || [];
+}
+
+function randomizeQuestion(question, index) {
+  const taggedOptions = question.options.map((text, optionIndex) => ({
+    text,
+    originalLetter: ["A", "B", "C", "D"][optionIndex],
+  }));
+  const shuffledOptions = shuffle(taggedOptions);
+  return {
+    id: question.id,
+    displayId: index + 1,
+    gradeLevel: question.gradeLevel,
+    question: question.question,
+    explanation: question.explanation,
+    shuffledOptions,
+    correctOptionIndex: shuffledOptions.findIndex(opt => opt.originalLetter === question.correctAnswer),
+  };
+}
+
+function buildSessionQuestions(gradeLevel) {
+  const source = getQuestionBank(gradeLevel);
+  if (source.length !== 50) throw new Error(`Expected 50 questions for ${gradeLevel}, found ${source.length}.`);
+  return shuffle(source).map((q, index) => randomizeQuestion(q, index));
+}
+
+function computeEndTime(startedAt) {
+  const candidateEnd = addMinutes(startedAt, APP.config.candidateMinutes);
+  if (APP.mode === "premium" && APP.config.hardCutoff) {
+    return Math.min(candidateEnd, new Date(APP.config.hardCutoff).getTime());
+  }
+  return candidateEnd;
+}
+
+function computeReviewEnd(submittedAt) {
+  const base = addMinutes(submittedAt, APP.config.reviewMinutes);
+  if (APP.mode === "premium" && APP.config.hardCutoff) {
+    return Math.min(base, new Date(APP.config.hardCutoff).getTime());
+  }
+  return base;
+}
+
+function withinPremiumWindow() {
+  if (APP.mode !== "premium") return true;
+  const current = nowMs();
+  const start = new Date(APP.config.examStartTime).getTime();
+  const cutoff = new Date(APP.config.hardCutoff).getTime();
+  return current >= start && current < cutoff;
+}
+
+function premiumExpired() {
+  return APP.mode === "premium" && nowMs() >= new Date(APP.config.hardCutoff).getTime();
+}
+
+function attemptsUsed() {
+  return Number(localStorage.getItem(`${APP.key}_attempts`) || "0");
+}
+
+function incrementAttempts() {
+  const next = attemptsUsed() + 1;
+  localStorage.setItem(`${APP.key}_attempts`, String(next));
+  return next;
+}
+
+function clearPreviewSession() {
+  localStorage.removeItem(APP.key);
+}
+
+function renderLanding(message = "") {
+  $("landing").classList.remove("hidden");
+  $("examView").classList.add("hidden");
+  $("resultView").classList.add("hidden");
+  $("lockView").classList.add("hidden");
+  $("landingMessage").innerHTML = message || "";
+  $("attemptInfo").textContent = APP.mode === "preview"
+    ? `Attempts used: ${attemptsUsed()} / ${APP.config.maxAttempts}`
+    : "One attempt only";
+  $("sessionMode").textContent = APP.mode === "preview" ? "Preview Mode" : "Premium Live Mode";
+  $("windowInfo").textContent = APP.mode === "preview"
+    ? "Preview allows up to 20 attempts. No absolute session lock is enforced."
+    : `Live access window: ${APP.config.examStartTime} to ${APP.config.hardCutoff}`;
+}
+
+function renderLock(title, message) {
+  $("landing").classList.add("hidden");
+  $("examView").classList.add("hidden");
+  $("resultView").classList.add("hidden");
+  $("lockView").classList.remove("hidden");
+  $("lockTitle").textContent = title;
+  $("lockMessage").textContent = message;
+}
+
+function initFreshState() {
+  APP.state = {
+    version: 1,
+    mode: APP.mode,
+    courseTitle: APP.config.courseTitle,
+    createdBy: APP.config.createdBy,
+    attemptNumber: APP.mode === "preview" ? incrementAttempts() : 1,
+    examCompleted: false,
+    gradeLevel: "",
+    candidateName: "",
+    startedAt: null,
+    endAt: null,
+    submittedAt: null,
+    reviewEndAt: null,
+    currentIndex: 0,
+    answers: {},
+    visited: {},
+    questions: [],
+  };
+  saveState();
+}
+
+function startExam() {
+  const name = $("candidateName").value.trim();
+  const gradeLevel = $("gradeLevel").value;
+  const password = $("sessionPassword").value.trim();
+
+  if (!window.QUESTION_BANK || typeof window.QUESTION_BANK !== "object") {
+    return renderLanding(`<div class="banner">Question bank failed to load. Keep <strong>questions-bank.js</strong> in the same folder as this file and reopen the page.</div>`);
+  }
+  if (!name || !gradeLevel || !password) {
+    return renderLanding(`<div class="banner">Please enter full name, grade level, and session password.</div>`);
+  }
+  if (password !== APP.config.sessionPassword) {
+    return renderLanding(`<div class="banner">Invalid session password.</div>`);
+  }
+  if (!Array.isArray(window.QUESTION_BANK[gradeLevel]) || window.QUESTION_BANK[gradeLevel].length === 0) {
+    return renderLanding(`<div class="banner">No questions were found for the selected grade level.</div>`);
+  }
+  if (APP.mode === "preview" && attemptsUsed() >= APP.config.maxAttempts) {
+    return renderLock("Preview limit reached", `This preview has already been used ${APP.config.maxAttempts} times on this device/browser.`);
+  }
+  if (APP.mode === "premium") {
+    if (premiumExpired()) {
+      return renderLock("This CBT session has expired.", "The official hard cutoff time has passed.");
+    }
+    if (!withinPremiumWindow()) {
+      return renderLanding(`<div class="banner">This premium session is not currently open. It becomes active at ${APP.config.examStartTime}.</div>`);
+    }
+    const existing = loadState();
+    if (existing?.examCompleted) {
+      return renderLock("This attempt has already been used.", "A completed premium attempt cannot be reopened or restarted.");
+    }
+  }
+
+  initFreshState();
+  APP.state.candidateName = name;
+  APP.state.gradeLevel = gradeLevel;
+  APP.state.questions = buildSessionQuestions(gradeLevel);
+  APP.state.startedAt = nowMs();
+  APP.state.endAt = computeEndTime(APP.state.startedAt);
+  APP.state.visited[0] = true;
+  saveState();
+  renderExam();
+}
+
+function answeredCount() {
+  return Object.keys(APP.state.answers).length;
+}
+
+function unansweredCount() {
+  return APP.state.questions.length - answeredCount();
+}
+
+function currentQuestion() {
+  return APP.state.questions[APP.state.currentIndex];
+}
+
+function paletteStatus(index) {
+  if (index === APP.state.currentIndex) return "current";
+  if (APP.state.answers[index] !== undefined) return "answered";
+  if (APP.state.visited[index]) return "visited";
+  return "notVisited";
+}
+
+function goToQuestion(index) {
+  APP.state.currentIndex = index;
+  APP.state.visited[index] = true;
+  saveState();
+  renderExam();
+}
+
+function selectAnswer(index) {
+  APP.state.answers[APP.state.currentIndex] = index;
+  saveState();
+  renderExam();
+}
+
+function submitExam(trigger = "manual") {
+  if (APP.state.examCompleted) return;
+  APP.state.examCompleted = true;
+  APP.state.submittedAt = nowMs();
+  APP.state.reviewEndAt = APP.mode === "premium" ? computeReviewEnd(APP.state.submittedAt) : null;
+  if (APP.mode === "premium") {
+    APP.state.completedLock = true;
+  }
+  saveState();
+  closeModal();
+  renderResults(trigger);
+}
+
+function scoreSession() {
+  let correct = 0;
+  const items = APP.state.questions.map((question, index) => {
+    const selectedIndex = APP.state.answers[index];
+    const isCorrect = selectedIndex === question.correctOptionIndex;
+    if (isCorrect) correct += 1;
+    return {
+      index,
+      question,
+      selectedIndex,
+      isCorrect,
+      unanswered: selectedIndex === undefined,
+    };
+  });
+  const wrong = items.filter(item => !item.unanswered && !item.isCorrect).length;
+  const unanswered = items.filter(item => item.unanswered).length;
+  const scorePct = percent(correct, APP.state.questions.length);
+  return { correct, wrong, unanswered, scorePct, classification: classify(scorePct), items };
+}
+
+function updateTimerText() {
+  if (!$("timer")) return;
+  const timeLeft = APP.state.examCompleted ? 0 : APP.state.endAt - nowMs();
+  $("timer").textContent = formatTime(timeLeft);
+  if (!$("timeRemainingText")) return;
+  $("timeRemainingText").textContent = formatTime(timeLeft);
+}
+
+function tick() {
+  if (!APP.state) return;
+  if (APP.mode === "premium" && premiumExpired()) {
+    if (!APP.state.examCompleted) {
+      submitExam("hard-cutoff");
+      return;
+    }
+    renderLock("This CBT session has expired.", "The review window and session access are now closed.");
+    return;
+  }
+  if (!APP.state.examCompleted) {
+    updateTimerText();
+    if (nowMs() >= APP.state.endAt) {
+      submitExam("timer");
+      return;
+    }
+  }
+}
+
+function bindExamActions() {
+  $("prevBtn").onclick = () => goToQuestion(Math.max(0, APP.state.currentIndex - 1));
+  $("nextBtn").onclick = () => goToQuestion(Math.min(APP.state.questions.length - 1, APP.state.currentIndex + 1));
+  $("finishBtn").onclick = () => openSubmitModal();
+}
+
+function renderExam() {
+  $("landing").classList.add("hidden");
+  $("resultView").classList.add("hidden");
+  $("lockView").classList.add("hidden");
+  $("examView").classList.remove("hidden");
+
+  $("candidateMetric").textContent = APP.state.candidateName;
+  $("gradeMetric").textContent = APP.state.gradeLevel;
+  $("progressMetric").textContent = `${answeredCount()}/${APP.state.questions.length} Answered`;
+  updateTimerText();
+
+  const q = currentQuestion();
+  $("questionPrompt").textContent = q.question;
+  const optionsHtml = q.shuffledOptions.map((option, index) => {
+    const checked = APP.state.answers[APP.state.currentIndex] === index ? "checked" : "";
+    const selected = checked ? "selected" : "";
+    return `
+      <label class="option ${selected}">
+        <input type="radio" name="answer" value="${index}" ${checked}>
+        <div>
+          <strong>${String.fromCharCode(65 + index)}.</strong>
+          <span>${option.text}</span>
+        </div>
+      </label>`;
+  }).join("");
+  $("optionList").innerHTML = optionsHtml;
+  [...document.querySelectorAll('input[name="answer"]')].forEach(input => {
+    input.addEventListener("change", (event) => selectAnswer(Number(event.target.value)));
+  });
+
+  $("prevBtn").disabled = APP.state.currentIndex === 0;
+  $("nextBtn").disabled = APP.state.currentIndex === APP.state.questions.length - 1;
+
+  $("paletteGrid").innerHTML = APP.state.questions.map((_, index) => {
+    const status = paletteStatus(index);
+    const className = status === "notVisited" ? "" : status;
+    return `<button class="pill ${className}" data-index="${index}">${index + 1}</button>`;
+  }).join("");
+  [...document.querySelectorAll(".pill")].forEach(button => {
+    button.addEventListener("click", () => goToQuestion(Number(button.dataset.index)));
+  });
+
+  bindExamActions();
+  clearInterval(APP.timerId);
+  APP.timerId = setInterval(tick, 1000);
+}
+
+function openSubmitModal() {
+  const unanswered = unansweredCount();
+  $("summaryTotal").textContent = APP.state.questions.length;
+  $("summaryAnswered").textContent = answeredCount();
+  $("summaryUnanswered").textContent = unanswered;
+  $("summaryTime").textContent = formatTime(APP.state.endAt - nowMs());
+  $("submitModal").classList.remove("hidden");
+}
+
+function closeModal() {
+  $("submitModal").classList.add("hidden");
+}
+
+function renderResults(trigger = "manual") {
+  clearInterval(APP.timerId);
+  const summary = scoreSession();
+
+  if (APP.mode === "premium") {
+    const reviewExpired = APP.state.reviewEndAt && nowMs() >= APP.state.reviewEndAt;
+    if (premiumExpired() || reviewExpired) {
+      return renderLock("This CBT session has expired.", "The review window is closed and the CBT is fully locked.");
+    }
+  }
+
+  $("landing").classList.add("hidden");
+  $("examView").classList.add("hidden");
+  $("lockView").classList.add("hidden");
+  $("resultView").classList.remove("hidden");
+
+  $("resultName").textContent = APP.state.candidateName;
+  $("resultGrade").textContent = APP.state.gradeLevel;
+  $("resultScore").textContent = `${summary.correct}/${APP.state.questions.length}`;
+  $("resultPercent").textContent = `${summary.scorePct}%`;
+  $("resultClass").textContent = summary.classification;
+  $("metricCorrect").textContent = summary.correct;
+  $("metricWrong").textContent = summary.wrong;
+  $("metricUnanswered").textContent = summary.unanswered;
+  $("metricSubmitted").textContent = formatDateTime(APP.state.submittedAt);
+  $("resultTrigger").textContent = trigger === "manual"
+    ? "Submitted successfully."
+    : trigger === "timer"
+      ? "Auto-submitted when the personal timer reached 00:00."
+      : "Auto-submitted because the premium hard cutoff was reached.";
+
+  const reviewNote = APP.mode === "premium"
+    ? `Review access ends at ${formatDateTime(APP.state.reviewEndAt)}.`
+    : "Preview review remains available until you restart.";
+  $("reviewMeta").textContent = reviewNote;
+
+  $("reviewList").innerHTML = summary.items.map((item, idx) => {
+    const selectedLabel = item.unanswered ? "Unanswered" : `${String.fromCharCode(65 + item.selectedIndex)}. ${item.question.shuffledOptions[item.selectedIndex].text}`;
+    const correctLabel = `${String.fromCharCode(65 + item.question.correctOptionIndex)}. ${item.question.shuffledOptions[item.question.correctOptionIndex].text}`;
+    return `
+      <article class="reviewItem">
+        <h4>Question ${idx + 1}</h4>
+        <p>${item.question.question}</p>
+        <div class="choiceTag ${item.isCorrect ? "correct" : item.unanswered ? "missed" : "wrong"}">Your answer: ${selectedLabel}</div>
+        <div class="choiceTag correct">Correct answer: ${correctLabel}</div>
+        <p class="small"><strong>Explanation:</strong> ${item.question.explanation}</p>
+      </article>
+    `;
+  }).join("");
+
+  if (APP.mode === "premium") {
+    clearInterval(APP.reviewTimerId);
+    APP.reviewTimerId = setInterval(() => {
+      if (premiumExpired() || nowMs() >= APP.state.reviewEndAt) {
+        clearInterval(APP.reviewTimerId);
+        renderLock("This CBT session has expired.", "The review window is closed and the CBT is fully locked.");
+      } else {
+        $("reviewCountdown").textContent = formatTime(APP.state.reviewEndAt - nowMs());
+      }
+    }, 1000);
+    $("reviewCountdown").textContent = formatTime(APP.state.reviewEndAt - nowMs());
+    $("reviewCountdownWrap").classList.remove("hidden");
+  } else {
+    $("reviewCountdownWrap").classList.add("hidden");
+  }
+
+  $("restartPreview").classList.toggle("hidden", APP.mode !== "preview");
+  $("restartPreview").onclick = () => {
+    if (APP.mode !== "preview") return;
+    closeModal();
+    clearPreviewSession();
+    APP.state = null;
+    renderLanding('<div class="notice"><strong>Preview reset:</strong> you can start another attempt while attempts remain.</div>');
+  };
+}
+
+function resumeState() {
+  const saved = loadState();
+  if (!saved) return false;
+  APP.state = saved;
+
+  if (APP.mode === "premium" && premiumExpired()) {
+    return renderLock("This CBT session has expired.", "The official session cutoff time has passed.");
+  }
+
+  if (APP.state.examCompleted) {
+    return renderResults("manual");
+  }
+
+  renderExam();
+  return true;
+}
+
+function enforcePremiumEntryRules() {
+  if (APP.mode !== "premium") return false;
+  if (premiumExpired()) {
+    renderLock("This CBT session has expired.", "The official session cutoff time has passed.");
+    return true;
+  }
+  const existing = loadState();
+  if (existing?.examCompleted) {
+    APP.state = existing;
+    const reviewExpired = !existing.reviewEndAt || nowMs() >= existing.reviewEndAt || premiumExpired();
+    if (reviewExpired) {
+      renderLock("This attempt has already been used.", "The premium session has already been completed and cannot be reopened.");
+      return true;
+    }
+    renderResults("manual");
+    return true;
+  }
+  return false;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  $("appTitle").textContent = APP.config.platformHeader;
+  $("courseTitle").textContent = APP.config.courseTitle;
+  $("createdBy").textContent = APP.config.createdBy;
+  $("poweredBy").textContent = APP.config.poweredBy;
+  $("modeBadge").textContent = APP.mode === "preview" ? "Review Version" : "Premium Version";
+  $("candidateMinutes").textContent = String(APP.config.candidateMinutes);
+  $("reviewMinutes").textContent = String(APP.config.reviewMinutes);
+  $("startBtn").onclick = startExam;
+  $("closeModalBtn").onclick = closeModal;
+  $("confirmSubmitBtn").onclick = () => submitExam("manual");
+
+  if (enforcePremiumEntryRules()) return;
+  if (resumeState()) return;
+
+  renderLanding();
+
+  history.pushState(null, "", location.href);
+  window.addEventListener("popstate", () => history.pushState(null, "", location.href));
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && APP.state && !APP.state.examCompleted) tick();
+  });
+});
+</script>
+</body>
+</html>
